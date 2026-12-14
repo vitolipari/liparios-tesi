@@ -55,7 +55,7 @@ Alcune parti fuori dal perimetro restano nel codice perché sono intrecciate con
 
 ## Strumenti
 
-Nello sviluppo e nei test del codice sono stati usati assistenti di programmazione basati su intelligenza artificiale (Codex e Claude).
+Nello sviluppo e nei test del codice sono stati usati assistenti di programmazione basati su intelligenza artificiale (Codex, Claude, Kimi e Qwen).
 
 ## Diritti
 
