@@ -1,0 +1,334 @@
+<page-title
+    [title]="!!isInDetailsMode() ? 'Stanza' : ( !!isInEditMode() ? 'Modifica Stanza' : 'Nuova Stanza' )"
+    [hasPlusButton]="false"
+    [hasMenuButton]="(!!isInDetailsMode() || !!isInEditMode()) && !roomDataLoading()"
+    [menu]="roomMenu.template"
+></page-title>
+<page-menu
+    #roomMenu
+    (editClick)="editData()"
+    (duplicateClick)="duplicate()"
+    (deleteClick)="delete()"
+>
+</page-menu>
+<p-drawer
+    [(visible)]="openConfirmDeletion"
+    position="bottom"
+    [modal]="true"
+    [dismissible]="true"
+    [showCloseIcon]="false"
+    [style]="{
+        height: '55vh',
+        borderTopLeftRadius: '24px',
+        borderTopRightRadius: '24px'
+      }"
+>
+    <delete-confirm-component
+        [item]="room"
+        [itemApiDelete]="deleteRoomByIDs"
+        [exitOnDelete]="exitToRooms"
+    ></delete-confirm-component>
+</p-drawer>
+
+
+
+
+<div style="padding: 1rem;">
+
+
+        @if( !!isInEditMode() ) {
+            <div class="room-block">
+
+                <img
+                    id="room-image"
+                    [src]="room.picture"
+                />
+                <input
+                    #roomImageInput
+                    type="file"
+                    accept="image/*"
+                    (change)="onImageSelected($event)"
+                    style="display: none;"
+                />
+                <div class="room-block-info">
+                    @if(!!isInEditMode()) {
+                        <div (click)="roomImageInput.click()">
+                            Cambia Immagine
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+        @else {
+
+            <div class="columns icon-title input-icon">
+
+                @if( !room?.picture ) {
+                    <svg
+                        class="svg-icon"
+                        id="room-image-placeholder"
+
+                    >
+                        <use href="#icon-277"></use>
+                        <!-- icon-81, icon-82      -->
+                    </svg>
+                }
+                @else {
+                    <img
+                        id="room-image"
+                        [src]="room?.picture"
+
+                    />
+                }
+                <!--
+                <input
+                    #roomImageInput
+                    type="file"
+                    accept="image/*"
+                    capture="environment"
+                    (change)="onImageSelected($event)"
+                    style="display: none;"
+                />
+
+
+                @if (!errors()?.picture) {
+                    <small id="profilePicture-help">Carica una immagine</small>
+                } @else {
+                    <small id="profilePicture-error" class="error-message">{{ errors()?.picture }}</small>
+                }
+-->
+
+            </div>
+
+        }
+
+
+
+
+    <div style="padding-top: 1rem;">
+        <div class="base-text-style row-field">
+            <label for="deviceName">Nome</label>
+            <input
+                #roomName
+                pInputText
+                id="roomName"
+                aria-describedby="roomName-help"
+                placeholder="stanza"
+                class="fixed-value-input"
+                [readonly] = "!!isInDetailsMode()"
+                [(ngModel)]="room.name"
+                [disabled]="!!isInDetailsMode()"
+            />
+        </div>
+    </div>
+
+
+    @if( !isInEditMode() ) {
+
+        @if(!isInDetailsMode()){
+            <!-- new-room -->
+            @if(!!isDeviceWaiting()) {
+                <div>
+                    <svg class="svg-icon inside-button" style="position: static; top: 1rem; left: 1.5rem;">
+                        <use href="#orologio-1-1"></use>
+                    </svg>
+                    <div class="heartbeat-flash">scanning dispositivi disponibili...</div>
+                </div>
+            }
+            @else {
+                <!-- i dispositivi spuntati, che toggleSelctedDevice toglie da availableDevices -->
+                @for (device of room.devices; track device.id) {
+                    <device-block-component
+                        [device]="device"
+                        [noDetails]="false"
+                        [noNavigateToDetails]="false"
+                        [noDeviceStatus]="true"
+                        [isCheckable]="true"
+                        [checked]="true"
+                        (deviceToggle)="toggleSelctedDevice(device, $event)"
+                    ></device-block-component>
+                }
+                @for (device of availableDevices; track device.id) {
+                    <device-block-component
+                        [device]="device"
+                        [noDetails]="false"
+                        [noNavigateToDetails]="false"
+                        [noDeviceStatus]="true"
+                        [isCheckable]="true"
+                        [checked]="false"
+                        (deviceToggle)="toggleSelctedDevice(device, $event)"
+                    ></device-block-component>
+                }
+            }
+        }
+        @else {
+            <!-- pagina di dettaglio -->
+
+
+
+            <div style="margin-top: 5rem;">
+                @for(info of info(); track info.roomID +'-'+ info.channel) {
+                    @if (info.roomID === room.id) {
+                        @switch (info.channel) {
+                            @case('power')
+                            {
+                                @if((info.massimo === 0) && (info.minimo === 0)) {
+
+                                }
+                                @else {
+                                    <gauge-metered
+                                        [minimum]="info.minimo"
+                                        [maximum]="info.massimo"
+                                        [average]="info.average"
+                                        [angolo]="info.angolo"
+                                        [value]="info.average +' '+ info.unit"
+                                        [hasColorMagnitude]="true"
+                                        [colori]="['#0f0', '#ff0', '#f00']"
+                                        [valoreInLancetta]="true"
+                                    ></gauge-metered>
+                                }
+                            }
+                        }
+                    }
+                }
+            </div>
+
+            <div class="group-state">
+                <div>
+                    @if( !!isInfoInWait() ) {
+                        <i class="pi pi-spin pi-spinner" style="font-size: 2rem"></i>
+                    } @else {
+                        @for(info of info(); track info.roomID +'-'+ info.channel) {
+                            @if ((info.roomID === room.id) && (info.channel === 'temperature')) {
+                                <svg #temperatureIcon>
+                                    <use
+                                        [attr.href]="'#TemperatureFill'"
+                                    >
+                                    </use>
+                                </svg>
+                                <div>{{ info.average }} {{ info.unit }}</div>
+                            }
+                        }
+                    }
+                </div>
+                <div>
+                    @if( !!isInfoInWait() ) {
+                        <i class="pi pi-spin pi-spinner" style="font-size: 2rem"></i>
+                    }
+                    @else {
+                        @for(info of info(); track info.roomID +'-'+ info.channel) {
+                            @if ((info.roomID === room.id) && (info.channel === 'humidity')) {
+                                <svg #humidityIcon>
+                                    <use
+                                        [attr.href]="'#temperature_01'"
+                                    >
+                                    </use>
+                                </svg>
+                                <div>{{ info.average }} {{ info.unit }}</div>
+                            }
+                        }
+                    }
+                </div>
+            </div>
+
+
+
+
+            @if(!!roomDataLoading()) {
+                <div>
+                    <svg class="svg-icon inside-button" style="position: static; top: 1rem; left: 1.5rem;">
+                        <use href="#orologio-1-1"></use>
+                    </svg>
+                    <div class="heartbeat-flash">Caricamento dati</div>
+                </div>
+            }
+            @else {
+                <div style="margin-top: 2rem;">Dispositivi</div>
+                @for (device of room.devices; track device.id) {
+                    <device-block-component
+                        [device]="device"
+                        [noDetails]="false"
+                        [noNavigateToDetails]="false"
+                    ></device-block-component>
+                }
+            }
+
+        }
+
+
+    }
+    @else {
+        <!-- pagina di modifica -->
+
+        <div style="margin-top: 2rem;">Dispositivi</div>
+        @for (device of room.devices; track device.id) {
+            <device-block-component
+                [device]="device"
+                [noDetails]="true"
+                [noNavigateToDetails]="false"
+                [noDeviceStatus]="true"
+                [isCheckable]="true"
+                [checked]="isOwned(device)"
+                (deviceToggle)="toggleSelctedDevice(device, $event)"
+            ></device-block-component>
+        }
+        <div style="margin-top: 2rem;">Dispositivi Disponibili</div>
+        @for (device of availableDevices; track device.id) {
+            <device-block-component
+                [device]="device"
+                [noDetails]="true"
+                [noNavigateToDetails]="false"
+                [noDeviceStatus]="true"
+                [isCheckable]="true"
+                [checked]="isOwned(device)"
+                (deviceToggle)="toggleSelctedDevice(device, $event)"
+            ></device-block-component>
+        }
+
+
+    }
+
+
+    @if( !!isInEditMode() ) {
+        <div id="edit-button">
+            @if (!!inWaiting()) {
+                <svg class="svg-icon inside-button" style="position: static; top: 1rem; left: 1.5rem;">
+                    <use href="#orologio-1-1"></use>
+                </svg>
+            }
+            <p-button
+                label="{{ !!inWaiting() ? 'in attesa' : 'conferma' }}"
+                type="submit"
+                [disabled]="!!inWaiting()"
+                [rounded]="true"
+                [size]="'small'"
+                [style]="{padding: '0px 20px 0px '+ ( !inWaiting() ? '20px' : '32px' ), marginTop: '2rem'}"
+                (click)="editRoom()"
+            ></p-button>
+        </div>
+    }
+    @else {
+        @if(!isInDetailsMode()) {
+            @if (!!isReadyToSet()) {
+                <div id="signup-button">
+                    @if (!!isSavingInWait()) {
+                        <svg class="svg-icon inside-button" style="position: static; top: 1.1rem; left: 3.8rem;">
+                            <use href="#orologio-1-1"></use>
+                        </svg>
+                    }
+                    <p-button
+                        label="{{ !!isSavingInWait() ? 'in attesa' : 'conferma' }}"
+                        type="submit"
+                        [disabled]="!!isSavingInWait()"
+                        [rounded]="true"
+                        [size]="'small'"
+                        [style]="{padding: '0px 20px 0px '+ ( !isSavingInWait() ? '20px' : '32px' ), marginTop: '2rem'}"
+                        (click)="addNewRoom()"
+                    ></p-button>
+                </div>
+            }
+        }
+    }
+
+
+</div>

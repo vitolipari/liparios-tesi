@@ -1,0 +1,35 @@
+{
+    "/profile": {
+        "target": "http://127.0.0.1:9099",
+        "secure": false,
+        "changeOrigin": true,
+        "logLevel": "debug"
+    },
+    "/health": {
+        "target": "http://127.0.0.1:9099",
+        "secure": false,
+        "changeOrigin": true,
+        "logLevel": "debug"
+    },
+    "/me": {
+        "target": "http://127.0.0.1:9099",
+        "secure": false,
+        "changeOrigin": true,
+        "logLevel": "debug"
+    },
+    "/session": {
+        "target": "http://127.0.0.1:9099",
+        "secure": false,
+        "changeOrigin": true,
+        "logLevel": "debug"
+    },
+    "/api/core": {
+        "target": "http://127.0.0.1:9099",
+        "secure": false,
+        "changeOrigin": true,
+        "pathRewrite": {
+            "^/api/core": ""
+        },
+        "ws": true
+    }
+}

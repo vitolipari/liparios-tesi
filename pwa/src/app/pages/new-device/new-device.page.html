@@ -1,0 +1,802 @@
+<!--413-->
+<page-title
+    [title]="'Aggiungi Dispositivo'"
+    [hasPlusButton]="false"
+    [iconID]="'icon-413'"
+></page-title>
+
+
+<p-accordion [(value)]="activeAccordionValue">
+    <!-- Dispositivo conosciuto già in rete o nuovo accoppiamento -->
+    <p-accordion-panel [value]="sections.init.value" [disabled]="isDisabled(sections.init)">
+        <p-accordion-header>
+            @if( currentStep > sections.init.step ) {
+                <svg class="greenOkIcon">
+                    <use
+                        [attr.href]="'#green-ok'"
+                        [attr.xlink:href]="'#green-ok'">
+                        >
+                    </use>
+                </svg>
+            }
+            @else {
+                <svg class="greenOkIcon">
+                    <use
+                        [attr.href]="'#icon-578'"
+                        [attr.xlink:href]="'#icon-578'">
+                        >
+                    </use>
+                </svg>
+            }
+            {{ sections.init.label }}
+        </p-accordion-header>
+        <p-accordion-content>
+
+            <div id="commisioning-type-step" style="padding-top: 2rem;">
+
+
+                <div
+                    #knownDevice
+                    id="knownDevice"
+                    class="card"
+                    style="cursor: pointer;"
+                    (click)="commisioningTypeSelected('knownDevice')"
+                >
+                    <svg #knownDeviceIcon>
+                        <use
+                            [attr.href]="'#icon-209'"
+                            [attr.xlink:href]="'#icon-209'">
+                            >
+                        </use>
+                    </svg>
+                    <div>Dispositivo configurato</div>
+                </div>
+                <!--
+                <div
+                    #newDeviceCard
+                    id="newDevice"
+                    class="card"
+                    (click)="commisioningTypeSelected('newDevice')"
+                >
+                    <svg #newDeviceIcon>
+                        <use
+                            [attr.href]="'#icon-535'"
+                            [attr.xlink:href]="'#icon-535'">
+                            >
+                        </use>
+                    </svg>
+                    <div>Dispositivo da associare</div>
+                </div>
+                -->
+            </div>
+
+        </p-accordion-content>
+    </p-accordion-panel>
+
+
+
+
+
+
+
+
+    <!-- Famiglia Dispositivo -->
+    <p-accordion-panel [value]="sections.family.value" [disabled]="isDisabled(sections.family)">
+        <p-accordion-header>
+            @if( currentStep > sections.family.step ) {
+                <svg class="greenOkIcon">
+                    <use
+                        [attr.href]="'#green-ok'"
+                        [attr.xlink:href]="'#green-ok'">
+                        >
+                    </use>
+                </svg>
+            }
+            @else {
+                <svg class="greenOkIcon">
+                    <use
+                        [attr.href]="'#icon-578'"
+                        [attr.xlink:href]="'#icon-578'">
+                        >
+                    </use>
+                </svg>
+            }
+            {{ sections.family.label }}
+        </p-accordion-header>
+        <p-accordion-content>
+            <div id="phisical-device-step" style="padding-top: 2rem;">
+                <div
+                    id="newShelly"
+                    class="card"
+                    (click)="deviceVendorTypeSelected('shelly')"
+                >
+                    <svg>
+                        <use
+                            [attr.href]="'#icon-620'"
+                            [attr.xlink:href]="'#icon-620'">
+                            >
+                        </use>
+                    </svg>
+                    <div>Shelly</div>
+                </div>
+                <div
+                    id="newTuya"
+                    class="card"
+                    (click)="deviceVendorTypeSelected('tuya')"
+                >
+                    <svg>
+                        <use
+                            [attr.href]="'#icon-621'"
+                            [attr.xlink:href]="'#icon-621'">
+                            >
+                        </use>
+                    </svg>
+                    <div>Tuya</div>
+                </div>
+                <div
+                    id="newMatter"
+                    class="card"
+                    (click)="deviceVendorTypeSelected('matter')"
+                >
+                    <svg>
+                        <use
+                            [attr.href]="'#icon-615'"
+                            [attr.xlink:href]="'#icon-615'">
+                            >
+                        </use>
+                    </svg>
+                    <div>Matter</div>
+                </div>
+                <div
+                    id="newSolis"
+                    class="card"
+                    (click)="deviceVendorTypeSelected('solis')"
+                >
+                    <svg>
+                        <use
+                            [attr.href]="'#AffordableAndCleanEnergySolid'"
+                            [attr.xlink:href]="'#AffordableAndCleanEnergySolid'">
+                            >
+                        </use>
+                    </svg>
+                    <div>Solis</div>
+                </div>
+                <div
+                    id="newOther"
+                    class="card"
+                    (click)="deviceVendorTypeSelected('other')"
+                >
+                    <svg>
+                        <use
+                            [attr.href]="'#icon-602'"
+                            [attr.xlink:href]="'#icon-602'">
+                            >
+                        </use>
+                    </svg>
+                    <div>Altro</div>
+                </div>
+
+
+                <!--
+                <div
+                    id="newBluetooth"
+                    class="card"
+                    (click)="deviceVendorTypeSelected('bluetooth')"
+                >
+                    <svg>
+                        <use
+                            [attr.href]="'#icon-bluetooth'"
+                            [attr.xlink:href]="'#icon-bluetooth'">
+                            >
+                        </use>
+                    </svg>
+                    <div>Bluetooth</div>
+                </div>
+                <div
+                    id="newRemoteNow"
+                    class="card"
+                    (click)="deviceVendorTypeSelected('hisense-remotenow')"
+                >
+                    <svg>
+                        <use
+                            [attr.href]="'#icon-587'"
+                            [attr.xlink:href]="'#icon-587'">
+                            >
+                        </use>
+                    </svg>
+                    <div>Hisense / VIDAA</div>
+                </div>
+                -->
+            </div>
+        </p-accordion-content>
+    </p-accordion-panel>
+
+
+
+
+    <!-- Tipo Dispositivo da catalogo -->
+    <p-accordion-panel [value]="sections.type.value" [disabled]="isDisabled(sections.type)">
+        <p-accordion-header>
+            @if( currentStep > sections.type.step ) {
+                <svg class="greenOkIcon">
+                    <use
+                        [attr.href]="'#green-ok'"
+                        [attr.xlink:href]="'#green-ok'">
+                        >
+                    </use>
+                </svg>
+            }
+            @else {
+                <svg class="greenOkIcon">
+                    <use
+                        [attr.href]="'#icon-578'"
+                        [attr.xlink:href]="'#icon-578'">
+                        >
+                    </use>
+                </svg>
+            }
+            {{ sections.type.label }}
+        </p-accordion-header>
+        <p-accordion-content>
+            <div class="taxonomy-step" style="padding-top: 2rem;">
+                <p class="taxonomy-intro">
+                    Integrazione selezionata: <strong>{{ integration }}</strong>. Il tipo descrive il comportamento
+                    del dispositivo; protocollo e adapter restano indipendenti dalla categoria.
+                </p>
+
+                @if (taxonomyLoading()) {
+                    <p>Caricamento dei tipi disponibili…</p>
+                } @else if (taxonomyError()) {
+                    <p class="taxonomy-error">{{ taxonomyError() }}</p>
+                } @else {
+
+                    <div id="device-taxonomy-container">
+                        @for (item of selectableCatalog(); track item.id) {
+                            <div
+                                class="small-card"
+                                id="catalog-{{ item.id }}"
+                                (click)="selectCatalogItemId( item.id )"
+                            >
+                                <svg>
+                                    <use
+                                        [attr.href]="'#' + (item.svgIcon ?? 'icon-602')"
+                                        [attr.xlink:href]="'#' + (item.svgIcon ?? 'icon-602')">
+                                        >
+                                    </use>
+                                </svg>
+                                <div>{{ item.name }}</div>
+                            </div>
+                        }
+                    </div>
+
+
+                    @if (selectedTypeDefinition()) {
+                        <div class="classification-summary">
+                            <strong>{{ selectedTypeDefinition()!.name }}</strong>
+                            <span>Categoria: {{ selectedTypeDefinition()!.category }}</span>
+                            <p>{{ selectedTypeDefinition()!.description }}</p>
+                        </div>
+                    }
+
+                    @if (selectedCatalogItem()?.usage) {
+                        <small>
+                            Uso assegnato automaticamente: {{ selectedCatalogItem()!.name }}.
+                        </small>
+                    }
+                }
+            </div>
+        </p-accordion-content>
+    </p-accordion-panel>
+
+
+
+
+
+
+
+
+
+
+    <!-- Funzionalità Dispositivo -->
+    <p-accordion-panel [value]="sections.feature.value" [disabled]="isDisabled(sections.feature)">
+        <p-accordion-header>
+            @if( currentStep > sections.feature.step ) {
+                <svg class="greenOkIcon">
+                    <use
+                        [attr.href]="'#green-ok'"
+                        [attr.xlink:href]="'#green-ok'">
+                        >
+                    </use>
+                </svg>
+            }
+            @else {
+                <svg class="greenOkIcon">
+                    <use
+                        [attr.href]="'#icon-578'"
+                        [attr.xlink:href]="'#icon-578'">
+                        >
+                    </use>
+                </svg>
+            }
+            {{ sections.feature.label }}
+        </p-accordion-header>
+        <p-accordion-content>
+            <div style="padding-top: 2rem;">
+
+                @if (selectedCatalogItem()) {
+
+                    <div class="classification-summary">
+                        <div class="classification-emoj">{{ selectedCatalogItemEmoj() }}</div>
+                        <div>
+                            <strong>{{ selectedCatalogItem()!.name }}</strong>
+                            <div>{{ selectedCatalogItem()!.description }}</div>
+                        </div>
+                    </div>
+
+                    <div id="">
+
+                        @for (type of compatibleTypeDefinitions(); track type.id) {
+                            <div class="radio-container">
+                                <p-radiobutton
+                                    [inputId]="type.id"
+                                    name="type"
+                                    [value]="type"
+                                    [(ngModel)]="selectedFunctionalTypeObj"
+                                    (ngModelChange)="functionalTypeSelected()"
+                                    variant="filled"
+                                />
+                                <div
+                                    class="usage-container"
+                                >
+                                    <strong>{{ type.name }}</strong>
+                                    <div>{{ type.description }}</div>
+                                </div>
+
+                            </div>
+                        }
+
+                    </div>
+
+                }
+
+            </div>
+        </p-accordion-content>
+    </p-accordion-panel>
+
+
+
+
+        <p-accordion-panel [value]="sections.discovery.value" [disabled]="isDisabled(sections.discovery)">
+            <p-accordion-header>
+                @if( currentStep > sections.discovery.step ) {
+                    <svg class="greenOkIcon">
+                        <use
+                            [attr.href]="'#green-ok'"
+                            [attr.xlink:href]="'#green-ok'">
+                            >
+                        </use>
+                    </svg>
+                }
+                @else {
+                    <svg class="greenOkIcon">
+                        <use
+                            [attr.href]="'#icon-578'"
+                            [attr.xlink:href]="'#icon-578'">
+                            >
+                        </use>
+                    </svg>
+                }
+                {{ sections.discovery.label }}
+            </p-accordion-header>
+            <p-accordion-content>
+
+                <div style="padding-top: 2rem;">
+
+
+                    <!-- Matter: nodo nuovo o già associato a un altro ecosistema, sempre con il codice di pairing -->
+                    @if( integration === 'matter' ) {
+                        <div class="base-text-style row-field">
+                            <label for="matterPairingCode">Codice</label>
+                            <input
+                                #matterPairingCode
+                                pInputText
+                                id="matterPairingCode"
+                                placeholder="Codice manuale o testo del QR (MT:...)"
+                                class="fixed-value-input"
+                            />
+                        </div>
+                        <small>
+                            Se il dispositivo è già in Apple Casa, Google Home o Alexa, apri prima dall'app
+                            dell'ecosistema la condivisione con un'altra app e usa il nuovo codice.
+                        </small>
+                        @if( matterError() ) {
+                            <p class="taxonomy-error">{{ matterError() }}</p>
+                        }
+                        @if( matterDetectedType() && matterDetectedType() !== selectedFunctionalType ) {
+                            <p class="taxonomy-error">
+                                Il dispositivo sembra un {{ matterDetectedType() }}: il salvataggio come
+                                {{ selectedFunctionalType }} potrebbe essere rifiutato.
+                            </p>
+                        }
+                        <div class="base-text-style">
+                            <p-button
+                                class="content-single-button-at-right"
+                                [label]="inWaiting() ? 'associazione… '+ matterElapsedSeconds() +' s' : 'associa'"
+                                type="button"
+                                [rounded]="true"
+                                [size]="'small'"
+                                [disabled]="inWaiting()"
+                                [style]="{padding: '0px 20px 0px '+ ( !inWaiting() ? '20px' : '32px' ), marginTop: '2rem'}"
+                                (click)="startMatterCommissioning();"
+                            ></p-button>
+                        </div>
+                    }
+                    @else if( deviceKnowledgeType === 'knownDevice' ) {
+
+
+                        @switch ( integration ) {
+                            @case ('shelly' ) {
+                                @if(!selectedIpDevice) {
+                                    <div>
+                                        @if( devicesLoading() ) {
+                                            <div class="waiting-full-content">
+                                                <svg class="svg-icon" style="position: static">
+                                                    <use href="#orologio-1-1"></use>
+                                                </svg>
+                                                <div class="heartbeat-flash">scanning...</div>
+                                            </div>
+                                        }
+                                        @else if( devicesError() ) {
+                                            <!-- scansione fallita: senza questo blocco restava un elenco vuoto -->
+                                            <p class="taxonomy-error">{{ devicesError() }}</p>
+                                            <div class="base-text-style">
+                                                <p-button
+                                                    class="content-single-button-at-right"
+                                                    label="ripeti la scansione"
+                                                    type="button"
+                                                    [rounded]="true"
+                                                    [size]="'small'"
+                                                    [style]="{marginTop: '2rem'}"
+                                                    (click)="loadIpDevices()"
+                                                ></p-button>
+                                            </div>
+                                        }
+                                        @else {
+                                            <p-listbox
+                                                [options]="devices()"
+                                                [ngModelOptions]="{standalone: true}"
+                                                [(ngModel)]="selectedIpDevice"
+                                                (ngModelChange)="onIpDeviceChange($event)"
+                                                optionLabel="ip"
+                                                [filter]="true"
+                                                [filterFields]="['ip', 'mac', 'producName']"
+                                                class="w-full md:w-56"
+                                            >
+                                                <ng-template #item let-device>
+                                                    <device-ip-block
+                                                        [ipDevice]="device"
+                                                    />
+                                                </ng-template>
+                                            </p-listbox>
+
+                                        }
+                                    </div>
+                                }
+                                @else {
+                                    <div class="base-text-style row-field">
+                                        <label>Indirizzo</label>
+                                        <span>{{ selectedIpDevice.mac }}@{{ selectedIpDevice.ip }}</span>
+                                    </div>
+
+                                }
+                            }
+                            @case ('tuya' ) {
+                                <div class="base-text-style row-field">
+                                    <label for="deviceTuyaVirtualID">Device ID</label>
+                                    <input
+                                        #deviceTuyaVirtualID
+                                        pInputText
+                                        id="deviceTuyaVirtualID"
+                                        aria-describedby="deviceTuyaVirtualID-help"
+                                        placeholder="Device ID dall'app Tuya"
+                                        class="fixed-value-input"
+                                    />
+                                </div>
+                                <div class="base-text-style row-field">
+                                    <label for="deviceTuyaMac">MAC</label>
+                                    <input
+                                        #deviceTuyaMac
+                                        pInputText
+                                        id="deviceTuyaMac"
+                                        aria-describedby="deviceTuyaMac-help"
+                                        placeholder="Device MAC dall'app Tuya"
+                                        class="fixed-value-input"
+                                    />
+                                </div>
+                                <div class="base-text-style">
+                                    <p-button
+                                        class="content-single-button-at-right"
+                                        label="continua"
+                                        type="button"
+                                        [rounded]="true"
+                                        [size]="'small'"
+                                        [style]="{padding: '0px 20px 0px '+ ( !inWaiting() ? '20px' : '32px' ), marginTop: '2rem'}"
+                                        (click)="setTuyaDeviceData();"
+                                    ></p-button>
+                                </div>
+                            }
+                            <!-- inverter Solis: basta l'indirizzo, il Core legge modello e numero di serie via Modbus -->
+                            @case ('solis' ) {
+                                <div class="base-text-style row-field">
+                                    <label for="deviceSolisIp">IP</label>
+                                    <input
+                                        #deviceSolisIp
+                                        pInputText
+                                        id="deviceSolisIp"
+                                        aria-describedby="deviceSolisIp-help"
+                                        placeholder="Indirizzo IP del dongle dell'inverter"
+                                        class="fixed-value-input"
+                                    />
+                                </div>
+                                <div class="base-text-style">
+                                    <p-button
+                                        class="content-single-button-at-right"
+                                        label="continua"
+                                        type="button"
+                                        [rounded]="true"
+                                        [size]="'small'"
+                                        [style]="{padding: '0px 20px 0px '+ ( !inWaiting() ? '20px' : '32px' ), marginTop: '2rem'}"
+                                        (click)="setSolisDeviceData();"
+                                    ></p-button>
+                                </div>
+                            }
+                            @default {
+                                <div>
+                                    <span>Famiglia dispositivo non ancora gestita</span>
+                                </div>
+                            }
+                        }
+
+                    }
+                    @else {
+                        <!-- accoppiamento / commisioning -->
+                    }
+
+
+
+
+                </div>
+            </p-accordion-content>
+        </p-accordion-panel>
+
+
+
+    <p-accordion-panel [value]="sections.room.value" [disabled]="isDisabled(sections.room)">
+        <p-accordion-header>
+            @if( currentStep > sections.room.step ) {
+                <svg class="greenOkIcon">
+                    <use
+                        [attr.href]="'#green-ok'"
+                        [attr.xlink:href]="'#green-ok'">
+                        >
+                    </use>
+                </svg>
+            }
+            @else {
+                <svg class="greenOkIcon">
+                    <use
+                        [attr.href]="'#icon-578'"
+                        [attr.xlink:href]="'#icon-578'">
+                        >
+                    </use>
+                </svg>
+            }
+            {{ sections.room.label }}
+        </p-accordion-header>
+        <p-accordion-content>
+
+                <div style="padding-top: 2rem;">
+                    @if(!selectedRoom) {
+                        <div>
+                            @if( isRoomsInWaiting() ) {
+                                <div>
+                                    <svg class="svg-icon" style="position: static">
+                                        <use href="#orologio-1-1"></use>
+                                    </svg>
+                                    <div class="heartbeat-flash">scanning...</div>
+                                </div>
+                            }
+                            @else {
+                                <p-listbox
+                                    [options]="rooms()"
+                                    [ngModelOptions]="{standalone: true}"
+                                    [(ngModel)]="selectedRoom"
+                                    (ngModelChange)="onRoomChange($event)"
+                                    optionLabel="zone"
+                                    [filter]="true"
+                                    [filterFields]="['id', 'name']"
+                                    class="w-full md:w-56"
+                                >
+                                    <ng-template #item let-room>
+                                        <room-list-block
+                                            [room]="room"
+                                        />
+                                    </ng-template>
+                                </p-listbox>
+
+                            }
+                        </div>
+                    }
+                    @else {
+                        <div class="base-text-style row-field">
+                            <label >Stanza</label>
+                            <span>{{ selectedRoom.name }}</span>
+                        </div>
+                    }
+                </div>
+
+        </p-accordion-content>
+    </p-accordion-panel>
+
+
+
+
+    <p-accordion-panel [value]="sections.naming.value" [disabled]="isDisabled(sections.naming)">
+        <p-accordion-header>
+            @if( currentStep > sections.naming.step ) {
+                <svg class="greenOkIcon">
+                    <use
+                        [attr.href]="'#green-ok'"
+                        [attr.xlink:href]="'#green-ok'">
+                        >
+                    </use>
+                </svg>
+            }
+            @else {
+                <svg class="greenOkIcon">
+                    <use
+                        [attr.href]="'#icon-578'"
+                        [attr.xlink:href]="'#icon-578'">
+                        >
+                    </use>
+                </svg>
+            }
+            {{ sections.naming.label }}
+        </p-accordion-header>
+        <p-accordion-content>
+
+            <div style="padding-top: 2rem;">
+                <div class="base-text-style row-field">
+                    <label for="deviceName">Nome Dispositivo</label>
+                    <input
+                        #deviceName
+                        pInputText
+                        id="deviceName"
+                        aria-describedby="username-help"
+                        placeholder="dispositivo"
+                        class="fixed-value-input"
+                    />
+                </div>
+                <p-button
+                    class="content-single-button-at-right"
+                    label="continua"
+                    type="button"
+                    [rounded]="true"
+                    [size]="'small'"
+                    [style]="{padding: '0px 20px 0px '+ ( !inWaiting() ? '20px' : '32px' ), marginTop: '2rem'}"
+                    (click)="navigateToNextStepFrom(sections.naming)"
+                    (click)="setDeviceData()"
+                ></p-button>
+            </div>
+
+        </p-accordion-content>
+    </p-accordion-panel>
+
+
+    <p-accordion-panel [value]="sections.confirm.value" [disabled]="isDisabled(sections.confirm)">
+        <p-accordion-header>
+            @if( currentStep > sections.confirm.step ) {
+                <svg class="greenOkIcon">
+                    <use
+                        [attr.href]="'#green-ok'"
+                        [attr.xlink:href]="'#green-ok'">
+                        >
+                    </use>
+                </svg>
+            }
+            @else {
+                <svg class="greenOkIcon">
+                    <use
+                        [attr.href]="'#icon-578'"
+                        >
+                    </use>
+                </svg>
+            }
+            Conferma
+        </p-accordion-header>
+        <p-accordion-content>
+            <div class="classification-summary">
+                <div class="classification-emoj">{{ selectedCatalogItemEmoj() }}</div>
+                <div>
+                    <strong>{{ selectedUsage }}</strong>
+                    <div>{{ selectedFunctionalTypeObj.description }}</div>
+                </div>
+                <svg
+                    id="open-newDevice-data-tree-panel-button-icon"
+                    (click)="newDeviceDataTreePanelOpen.set(true)"
+                >
+                    <use href="#icon-215"></use>
+                </svg>
+            </div>
+            <div class="base-text-style row-field">
+                <label>Nome</label>
+                <span>{{ newDevice().name }}</span>
+            </div>
+            <div class="base-text-style row-field">
+                <label>IP</label>
+                <span>{{ newDevice().ip }}</span>
+            </div>
+            <div class="base-text-style row-field">
+                <label>Stanza</label>
+                <span>{{ !!selectedRoom ? selectedRoom.name : '' }}</span>
+            </div>
+
+            @if( !!inWaiting() && isShellyGen1Device() ) {
+                <p class="base-text-style">
+                    Se il sensore è nuovo, premi ora il suo pulsante: viene configurato appena si sveglia (entro 45 secondi).
+                </p>
+            }
+
+            @if( !!saveError() ) {
+                <p class="taxonomy-error" role="alert">{{ saveError() }}</p>
+            }
+
+            <div id="signup-button">
+                @if (!!inWaiting()) {
+                    <svg class="svg-icon inside-button" style="position: static; top: 1.1rem; left: 3.8rem;">
+                        <use href="#orologio-1-1"></use>
+                    </svg>
+                }
+                <p-button
+                    label="{{ !!inWaiting() ? 'in attesa' : 'conferma' }}"
+                    type="submit"
+                    [disabled]="!!inWaiting()"
+                    [rounded]="true"
+                    [size]="'small'"
+                    [style]="{padding: '0px 20px 0px '+ ( !inWaiting() ? '20px' : '32px' ), marginTop: '2rem'}"
+                    (click)="addNewDevice()"
+                ></p-button>
+            </div>
+
+        </p-accordion-content>
+    </p-accordion-panel>
+</p-accordion>
+
+
+@if( newDeviceDataTreePanelOpen() ) {
+    <div
+        class="floating-panel-backpan"
+        (click)="newDeviceDataTreePanelOpen.set(false)"
+    >
+        <div
+            class="floating-panel"
+        >
+            <div>
+                <svg><use href="#icon-215"></use></svg>
+                <strong>Dati Nuovo Dispositivo</strong>
+                <svg
+                    id="copy-newDevice-data-tree-icon-button"
+                    (click)="copyNewDeviceData($event)"
+                >
+                    @if(!isCopied()) {
+                        <use href="#icon-106"></use>
+                    }
+                    @else {
+                        <use href="#icon-46"></use>
+                    }
+                </svg>
+            </div>
+            <pre>{{ newDevice() | json }}</pre>
+        </div>
+    </div>
+}

@@ -1,0 +1,331 @@
+:host {
+    max-width: 640px;
+    margin: 0rem auto;
+    display: block;
+}
+
+
+.card {
+    background: var(--color-background-2);
+    padding: 1rem;
+    border-radius: 8px;
+    margin: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: calc(50% - 2rem );
+    text-align: center;
+    color: var(--color-text-0);
+}
+
+.card > DIV {
+
+}
+
+.card > SVG, svg {
+    --svg-dimension: 4rem;
+    width: var(--svg-dimension);
+    height: var(--svg-dimension);
+    flex: 0 0 var(--svg-dimension);
+    display: block;
+    aspect-ratio: 1;
+    object-fit: cover;
+    margin: 1rem;
+    opacity: 0.3;
+}
+
+#commisioning-type-step,
+#phisical-device-step
+{
+    display: flex;
+    flex-direction: row;
+    min-width: 100%;
+    flex-wrap: wrap;
+    justify-content: space-around;
+}
+
+
+:host p-accordion-content {
+    /*display: flex;*/
+    /*flex-direction: row;*/
+    /*min-width: 100%;*/
+    width: 100%;
+}
+::ng-deep .p-accordioncontent-content {
+    width: 100%;
+    background: var(--color-background-3) !important;
+}
+.p-accordioncontent-content {
+    width: 100%;
+}
+p-accordion,
+p-accordion-panel,
+p-accordion-header,
+p-accordion-content,
+.p-accordion-content,
+.p-accordioncontent-content,
+.p-accordioncontent-content > DIV,
+:host .p-accordioncontent-content,
+p-accordion-content > DIV,
+.p-accordion-content > DIV
+{
+    background: transparent !important;
+}
+
+
+.greenOkIcon {
+    width: 14px;
+    max-width: 14px;
+    height: 14px;
+    opacity: 1;
+}
+
+.taxonomy-step {
+    display: grid;
+    gap: 1rem;
+    width: 100%;
+}
+
+.taxonomy-intro
+/*.classification-summary p */
+{
+    margin: 0;
+}
+
+.taxonomy-step label
+/*.classification-summary */
+{
+    display: grid;
+    gap: 0.5rem;
+}
+
+.taxonomy-step select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--color-background-3);
+    border-radius: 8px;
+    background: var(--color-background-2);
+    color: var(--color-text-0);
+}
+
+.classification-summary {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    margin-top: 0rem;
+    margin-bottom: 1rem;
+    padding-top: 1rem;
+    align-items: center;
+}
+
+.classification-summary > DIV.classification-emoj
+{
+    font-size: 3rem;
+    margin-right: 1rem;
+}
+
+
+.classification-summary > DIV {
+
+}
+
+
+
+
+
+/*.classification-summary span,*/
+.taxonomy-step small {
+    color: var(--color-text-2);
+}
+
+
+.radio-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: flex-start;
+    margin-bottom: 0.5rem;
+    background: var(--color-background-1);
+    padding: 0.5rem;
+    border-radius: 8px;
+}
+
+.usage-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    margin-left: 1rem;
+    /*margin-top: 0rem;*/
+    /*padding-top: 1rem;*/
+    /*align-items: center;*/
+}
+
+.usage-container > DIV {
+
+}
+
+.usage-container {
+
+}
+
+
+.taxonomy-error {
+    color: var(--color-error, #c62828);
+}
+
+
+#device-taxonomy-container {
+    max-height: 30vh;
+    overflow: auto;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    align-self: center;
+    width: 100%;
+    justify-self: center;
+    justify-content: center;
+    height: auto;
+}
+
+
+.small-card {
+    background: var(--color-background-2);
+    padding: 1rem;
+    border-radius: 8px;
+    margin: 0.3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: calc(30% - 0rem);
+    text-align: center;
+    color: var(--color-text-0);
+    min-height: 5.5rem;
+}
+
+.small-card > SVG,
+.small-card > svg
+{
+    width: 64px;
+    height: 64px;
+    max-height: 64px;
+    margin: 0rem;
+    margin-bottom: 0.5rem;
+}
+
+.small-card > DIV {
+
+}
+
+
+/*::ng-deep device-ip-block {*/
+/*    max-width: 100% !important;*/
+/*    min-width: 10px !important;*/
+/*}*/
+
+device-ip-block {
+    max-width: 100% !important;
+    min-width: 10px !important;
+    margin-bottom: 0rem;
+    margin-top: 0rem;
+}
+
+
+.row-field {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    max-width: 96%;
+    width: 96%;
+    margin: 0.3rem auto;
+    background: var(--color-background-1);
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    align-items: center;
+}
+
+.fixed-value-input {
+    max-width: 50%;
+}
+
+.floating-panel-backpan {
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    min-width: 100vw;
+    width: 100vw;
+    max-width: 100vw;
+    min-height: 100vh;
+    height: 100vh;
+    max-height: 100vh;
+    /*display: flex;*/
+    /*flex-direction: */
+    background: var(--middle-opacity-inverse-theme-color);
+    backdrop-filter: blur(6px);
+    padding: 10%;
+}
+
+.floating-panel {
+    margin: 10vh auto;
+    padding: 1rem;
+    background: var(--middle-opacity-theme-color);
+    border-radius: 10px;
+    overflow-y: auto;
+    height: calc(90vh - 1rem);
+}
+
+.floating-panel > DIV {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    min-width: 100%;
+}
+
+.floating-panel > DIV > SVG,
+.floating-panel > DIV > svg
+{
+    height: 24px;
+    margin: 0px;
+    max-width: 24px;
+}
+
+
+.floating-panel > PRE
+{
+    font-size: var(--small-font-size);
+    /*overflow-y: auto;*/
+}
+
+
+#open-newDevice-data-tree-panel-button-icon
+{
+    width: 30px;
+    height: 30px;
+    align-self: flex-start;
+    margin: 0px;
+}
+
+
+::ng-deep .p-listbox-option {
+    padding: 0.2rem !important;
+}
+
+::ng-deep .p-listbox-list {
+    background: var(--color-background-1);
+}
+
+.waiting-full-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+}
+
+
+.content-single-button-at-right {
+    display: flex;
+    justify-content: flex-end;
+    padding-right: 0.75rem;
+    position: relative;
+    top: -1.75rem;
+}

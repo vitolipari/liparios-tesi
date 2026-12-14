@@ -1,0 +1,148 @@
+<page-title
+    [title]="'Stanze'"
+    [hasPlusButton]="true"
+    [iconID]="'Door02'"
+    (plusButtonClick)="addRoom()"
+></page-title>
+
+@if( !!isInSelection() ) {
+    <div id="delete-button">
+        @if (!!inWaiting()) {
+            <svg class="svg-icon inside-button" style="position: static; top: 1rem; left: 1.5rem;">
+                <use href="#orologio-1-1"></use>
+            </svg>
+        }
+        @else {
+            <svg
+                class="svg-icon inside-button"
+                style="position: static; top: 0.4rem; left: 1.8rem;"
+            >
+                <use href="#icon-102"></use>
+            </svg>
+        }
+        <p-button
+            label="{{ !!inWaiting() ? 'in attesa' : 'elimina selezionati' }}"
+            type="submit"
+            [disabled]="!!inWaiting()"
+            [rounded]="true"
+            [size]="'small'"
+            [style]="{
+                padding: '0px 20px 0px '+ ( !inWaiting() ? '20px' : '32px' ),
+                marginTop: '2rem',
+                background: 'var(--dark-red-color)',
+                border: 'none',
+                paddingLeft: '2rem'
+            }"
+            (click)="deleteMultiRoom()"
+        ></p-button>
+    </div>
+}
+
+<div class="rooms">
+    @for (room of rooms(); track room.id) {
+        <div
+            class="room-block"
+            (click)="gotoDetailsRoom(room)"
+        >
+            <img
+                [src]="room.picture"
+                (longPress)="onLongPress(room)"
+                [style]="{ opacity: !!isInSelection() ? 0.25 : 1 }"
+            >
+            <div class="top-info-container">
+                <div style="max-width: 5rem; width: 5rem; min-width: 5rem;">
+                    @if( !!isInfoInWait() ) {
+                        <i class="pi pi-spin pi-spinner" style="font-size: 2rem"></i>
+                    }
+                    @else {
+                        @for(info of info(); track info.roomID +'-'+ info.channel) {
+                            @if (info.roomID === room.id) {
+                                @switch (info.channel) {
+                                    @case('power')
+                                    {
+                                        @if((info.massimo === 0) && (info.minimo === 0)) {
+
+                                        }
+                                        @else {
+                                            <gauge-metered
+                                                [minimum]="info.minimo"
+                                                [maximum]="info.massimo"
+                                                [average]="info.average"
+                                                [angolo]="info.angolo"
+                                                [value]="info.average +' '+ info.unit"
+                                                [hasColorMagnitude]="true"
+                                                [colori]="['#0f0', '#ff0', '#f00']"
+                                                [valoreInLancetta]="false"
+                                            ></gauge-metered>
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                </div>
+                @if(!!isBlockInfoToShow(room.id)) {
+                    <div class="group-state">
+                            <div>
+                                @if( !!isInfoInWait() ) {
+                                    <i class="pi pi-spin pi-spinner" style="font-size: 2rem"></i>
+                                } @else {
+                                    @for(info of info(); track info.roomID +'-'+ info.channel) {
+                                        @if ((info.roomID === room.id) && (info.channel === 'temperature')) {
+                                            <svg #temperatureIcon>
+                                                <use
+                                                    [attr.href]="'#TemperatureFill'"
+                                                >
+                                                </use>
+                                            </svg>
+                                            <div>{{ info.average }} {{ info.unit }}</div>
+                                        }
+                                    }
+                                }
+                            </div>
+                            <div>
+                                @if( !!isInfoInWait() ) {
+                                    <i class="pi pi-spin pi-spinner" style="font-size: 2rem"></i>
+                                }
+                                @else {
+                                    @for(info of info(); track info.roomID +'-'+ info.channel) {
+                                        @if ((info.roomID === room.id) && (info.channel === 'humidity')) {
+                                            <svg #humidityIcon>
+                                                <use
+                                                    [attr.href]="'#temperature_01'"
+                                                >
+                                                </use>
+                                            </svg>
+                                            <div>{{ info.average }} {{ info.unit }}</div>
+                                        }
+                                    }
+                                }
+                            </div>
+                    </div>
+                }
+            </div>
+            <div>
+            </div>
+            <div class="room-block-info">
+                <label>{{ room.name }}</label>
+                <label>{{ room.devices?.length }}</label>
+            </div>
+            @if(!!isInSelection()) {
+                <div
+                    style="position: relative; display: inline-block; top: -10rem; left: 0px; z-index: 2;"
+                >
+                    <p-checkbox
+                        (onChange)="toggleSelctedRooms(room, $event)"
+                        (click)="stopPropagation($event)"
+                        [binary]="true"
+                        inputId="size_small"
+                        name="size"
+                        value="Small"
+                        size="small"
+                        style="margin: 1rem;"
+                    />
+                </div>
+            }
+        </div>
+    }
+</div>

@@ -1,0 +1,120 @@
+/* desktop */
+@media
+only screen
+and (min-width: 1024px) {
+    ::ng-deep.app-content {
+        width: calc(60cqw - 2rem) !important;
+        max-width: 1024px !important;
+    }
+}
+
+
+
+/* tablet */
+@media
+only screen
+and (min-width: 640px)
+and (max-width: 1023.98px)
+{
+    ::ng-deep.app-content {
+        max-width: calc(75cqw - 2rem) !important;
+        max-width: 1024px !important;
+    }
+}
+
+
+
+
+
+::ng-deep.switch-component-container {
+    margin-right: 0rem !important;
+}
+
+#top-bar {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    /*align-items: center;*/
+    align-items: first baseline;
+    width: 100%;
+    min-width: 100%;
+    margin-bottom: 1rem;
+    padding: 0rem 1rem;
+}
+
+
+#delete-button {
+    align-items: inherit;
+    justify-content: flex-end;
+    display: flex;
+    flex: 1;
+}
+
+
+
+
+.scenario-block {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+    align-items: center;
+    background: var(--color-background-3);
+    border-radius: 6px;
+    margin: 0.5rem auto;
+    min-width: 90cqw;
+    width: 100%;
+    max-width: 95cqw;
+    padding: 0.6rem;
+
+    font-size: var(--main-font-size);
+    color: var(--color-text-2);
+}
+
+.scenario-block-section {
+
+}
+
+.scenario-block-section.first {
+
+}
+
+.scenario-name {
+    font-weight: bold;
+}
+
+.scenario-description {
+    /*font-size: var(--tiny-font-size);*/
+    font-size: var(--small-font-size);
+    /*font-family: var(--page-font);*/
+    font-family: var(--reading-font);
+    color: var(--color-text-2);
+    width: 100%;
+    white-space: wrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-right: 1rem;
+}
+
+.scenario-block-section {
+
+}
+
+.scenario-block-section.action {
+
+}
+
+
+.running {
+    background: var(--color-background-2);
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 100rem;
+    margin-left: 0rem;
+    align-self: center;
+    aspect-ratio: 1;
+}
+
+.running.active {
+    background: var(--color-evident-2);
+}

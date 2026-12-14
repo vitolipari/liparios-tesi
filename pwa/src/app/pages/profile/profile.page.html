@@ -1,0 +1,500 @@
+<div class="page columns splash-page">
+
+    <!--    <div>{{ errors | json }}</div>-->
+
+    <div class="columns icon-title input-icon">
+
+        @if (!!previewUrl) {
+            <img
+                id="profile-image"
+                [src]="previewUrl"
+                (click)="profileImageInput.click()"
+            />
+        } @else {
+            <svg
+                class="svg-icon"
+                id="profile-image-placeholder"
+                (click)="profileImageInput.click()"
+            >
+                <use href="#camera-scan-1"></use>
+            </svg>
+        }
+
+        <input
+            #profileImageInput
+            type="file"
+            accept="image/*"
+            (change)="onProfileImageSelected($event)"
+            style="display: none;"
+        />
+
+        @if (!errors.profilePicture && !!isInEdit) {
+            <small class="field-small" style="margin-top: 0px;" id="profilePicture-help">Carica una immagine di profilo</small>
+        } @else {
+            <small class="field-small" style="margin-top: 0px;" id="profilePicture-error" class="error-message">{{ errors.profilePicture }}</small>
+        }
+
+    </div>
+
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="columns">
+
+        <div class="card flex justify-center">
+            <div class="flex flex-col gap-2 field">
+                <label for="fullName">Nome Completo</label>
+                <input
+                    pInputText
+                    id="fullName"
+                    aria-describedby="username-help"
+                    formControlName="fullName"
+                    placeholder="utente"
+                    [readonly]="!isInEdit"
+                    [class]="!!isInEdit ? '': 'fixed-value-input'"
+                />
+            </div>
+            @if (!errors.fullName) {
+                <small class="field-small" id="fullName-help"></small>
+            } @else {
+                <small class="field-small" id="fullName-error" class="error-message">{{ errors.fullName }}</small>
+            }
+        </div>
+
+
+        <div class="card flex justify-center">
+            <div class="flex flex-col gap-2 field">
+                <label for="email">Email</label>
+                <input
+                    pInputText
+                    id="email"
+                    aria-describedby="email-help"
+                    formControlName="email"
+                    placeholder="user@mail.com"
+                    [readonly]="!isInEdit"
+                    [class]="!!isInEdit ? '': 'fixed-value-input'"
+                />
+
+            </div>
+            @if (!errors.email) {
+                <small class="field-small" id="email-help"></small>
+            } @else {
+                <small class="field-small" id="email-error" class="error-message">{{ errors.email }}</small>
+            }
+        </div>
+
+
+        <div class="card flex justify-center">
+            <div class="flex flex-col gap-2 field">
+                <label for="mobilenumber">Telefono</label>
+                <input
+                    pInputText
+                    id="mobilenumber"
+                    aria-describedby="mobilenumber-help"
+                    formControlName="mobilenumber"
+                    placeholder="+39 123 4567890"
+                    [readonly]="!isInEdit"
+                    [class]="!!isInEdit ? '': 'fixed-value-input'"
+                />
+
+            </div>
+            @if (!errors.mobilenumber) {
+                <small class="field-small" id="mobilenumber-help"></small>
+            } @else {
+                <small class="field-small error-message" id="mobilenumber-error">{{ errors.mobilenumber }}</small>
+            }
+        </div>
+
+
+        @if (!!isInEdit) {
+
+            @if (!!isInChangePassword) {
+
+
+                <div class="card flex justify-center">
+                    <div class="flex flex-col gap-2 field">
+                        <label for="currentPassword">Vecchia Password</label>
+                        <div class="input-icon">
+                            <input
+                                pInputText
+                                id="currentPassword"
+                                aria-describedby="currentPassword-help"
+                                formControlName="currentPassword"
+                                placeholder="abc@DEF_ghi#99985-15"
+                                type="{{ !visibility.currentPassword ? 'password' : 'text' }}"
+
+                            />
+                            <svg class="svg-icon icon-in-input-at-right" (click)="toggleVisibility('currentPassword')">
+                                @if (!!visibility.currentPassword) {
+                                    <use href="#occhio-aperto"></use>
+                                } @else {
+                                    <use href="#occhio-sbarrato"></use>
+                                }
+                            </svg>
+                        </div>
+                    </div>
+                    @if (!errors.currentPassword) {
+                        <small class="field-small" id="currentPassword-help"></small>
+                    } @else {
+                        <small class="field-small" id="currentPassword-error" class="error-message">{{ errors.currentPassword }}</small>
+                    }
+                </div>
+
+                <div class="card flex justify-center">
+                    <div class="flex flex-col gap-2 field">
+                        <label for="newPassword">Nuova Password</label>
+                        <div class="input-icon">
+                            <input
+                                pInputText
+                                id="newPassword"
+                                aria-describedby="password-help"
+                                formControlName="newPassword"
+                                placeholder="abc@DEF_ghi#99985-14"
+                                type="{{ !visibility.newPassword ? 'password' : 'text' }}"
+
+                            />
+                            <svg class="svg-icon icon-in-input-at-right" (click)="toggleVisibility('newPassword')">
+                                @if (!!visibility.newPassword) {
+                                    <use href="#occhio-aperto"></use>
+                                } @else {
+                                    <use href="#occhio-sbarrato"></use>
+                                }
+                            </svg>
+                        </div>
+                    </div>
+                    @if (!errors.newPassword) {
+                        <small class="field-small" id="password-help">La password deve lunga almeno 8</small>
+                    } @else {
+                        <small class="field-small" id="password-error" class="error-message">{{ errors.newPassword }}</small>
+                    }
+                </div>
+
+                <div class="card flex justify-center">
+                    <div class="flex flex-col gap-2 field">
+                        <label for="confirmPassword">Conferma Password</label>
+                        <div class="input-icon">
+                            <input
+                                pInputText
+                                id="confirmPassword"
+                                aria-describedby="password-help"
+                                formControlName="confirmPassword"
+                                placeholder="abc@DEF_ghi#99985-14"
+                                type="{{ !visibility.confirmPassword ? 'password' : 'text' }}"
+                            />
+                            <svg class="svg-icon icon-in-input-at-right" (click)="toggleVisibility('confirmPassword')">
+                                @if (!!visibility.confirmPassword) {
+                                    <use href="#occhio-aperto"></use>
+                                } @else {
+                                    <use href="#occhio-sbarrato"></use>
+                                }
+                            </svg>
+                        </div>
+
+                    </div>
+                    @if (!errors.confirmPassword) {
+                        <small class="field-small" id="confirmPassword-help"></small>
+                    } @else {
+                        <small class="field-small" id="confirmPassword-error" class="error-message">{{ errors.confirmPassword }}</small>
+                    }
+                </div>
+            } @else {
+
+                <div class="card flex justify-center">
+                    <div class="flex flex-col gap-2">
+                        <div class="bottom-button-container">
+                            <p-button
+                                variant="text"
+                                label="{{ 'cambia password' }}"
+                                type="button"
+                                [rounded]="true"
+                                [size]="'small'"
+                                [style]="{padding: '0px 20px 0px 20px', color: 'var(--dark-red-color)' }"
+                                (click)="isInChangePassword = true;"
+                            ></p-button>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <div class="card flex justify-center">
+                <div class="flex flex-col gap-2">
+                    <div class="bottom-button-container">
+                        <div id="signup-button">
+                            @if (!!inWaiting()) {
+                                <svg class="svg-icon inside-button">
+                                    <use href="#orologio-1-1"></use>
+                                </svg>
+                            }
+                            <p-button
+                                label="{{ !!inWaiting() ? 'in attesa' : 'save' }}"
+                                type="submit"
+                                [disabled]="!!inWaiting()"
+                                [rounded]="true"
+                                [size]="'small'"
+                                [style]="{padding: '0px 20px 0px '+ ( !inWaiting() ? '20px' : '32px' )}"
+                            ></p-button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        } @else {
+
+
+            <div class="card flex justify-center">
+                <div class="flex flex-col gap-2">
+                    <div class="bottom-button-container">
+
+                        <p-button
+                            label="{{ 'modifica' }}"
+                            type="button"
+                            [rounded]="true"
+                            [size]="'small'"
+                            [style]="{padding: '0px 20px 0px 20px' }"
+                            (click)="edit()"
+                        ></p-button>
+
+                        <p-button
+                            variant="text"
+                            label="{{ 'logout' }}"
+                            type="button"
+                            [rounded]="true"
+                            [size]="'small'"
+                            [style]="{padding: '0px 20px 0px 20px', color: 'var(--dark-red-color)' }"
+                            (click)="logout()"
+                        ></p-button>
+
+                    </div>
+                </div>
+            </div>
+
+        }
+    </form>
+
+    <p *ngIf="errorMessage()" style="color: var(--medium-red-color);">{{ errorMessage() }}</p>
+
+
+    <!-- permessi: fuori dal form di modifica, visibili anche quando la pagina non è in modifica -->
+    <div class="card flex justify-center">
+        <div class="flex flex-col gap-2">
+            <div class="bottom-button-container">
+                <p-button
+                    label="{{ 'richiedi permesso' }}"
+                    type="button"
+                    [rounded]="true"
+                    [size]="'small'"
+                    [style]="{padding: '0px 20px 0px 20px' }"
+                    (click)="openRequestPermissionDrawer()"
+                ></p-button>
+            </div>
+        </div>
+    </div>
+
+    @if( !!permissionService.hasPermission('GIVE_AUTHORIZATIONS') ) {
+        <div class="card flex justify-center">
+            <div class="flex flex-col gap-2">
+                <div class="bottom-button-container">
+                    <p-button
+                        label="{{ 'concedi permessi' }}"
+                        type="button"
+                        [rounded]="true"
+                        [size]="'small'"
+                        [style]="{padding: '0px 20px 0px 20px' }"
+                        (click)="openDelegatePermissionDrawer()"
+                    ></p-button>
+                </div>
+            </div>
+        </div>
+    }
+
+
+</div>
+
+
+<p-drawer
+    [(visible)]="isRequestPermissionPanel"
+    position="bottom"
+    [modal]="true"
+    [dismissible]="true"
+    [showCloseIcon]="false"
+    [style]="{
+        height: '55vh',
+        borderTopLeftRadius: '24px',
+        borderTopRightRadius: '24px'
+      }"
+>
+    <div class="permission-drawer">
+
+        <div class="permission-drawer-title">Richiedi permesso</div>
+
+        @if( !!requestQRUrl() ) {
+
+            <div class="permission-qr">
+                <qrcode
+                    [qrdata]="requestQRUrl()"
+                    [width]="220"
+                    [errorCorrectionLevel]="'M'"
+                ></qrcode>
+                <p>Fai inquadrare il codice a chi può concederti i permessi</p>
+                <p class="permission-qr-address">{{ requestQRUrl() }}</p>
+            </div>
+
+        } @else {
+
+            @if( !!requestInWaiting() ) {
+                <div>
+                    <svg class="svg-icon inside-button" style="position: static; top: 1rem; left: 1.5rem;">
+                        <use href="#orologio-1-1"></use>
+                    </svg>
+                    <div class="heartbeat-flash">in attesa</div>
+                </div>
+            } @else {
+                <div class="permission-list">
+                    @for( permission of requestablePermissions(); track permission.name ) {
+                        <div class="permission-row">
+                            <div class="permission-row-check">
+                                <p-checkbox
+                                    [(ngModel)]="selectedRequestPermissions"
+                                    [value]="permission.name"
+                                    size="small"
+                                    style="margin: 1rem;"
+                                />
+                            </div>
+                            <div class="permission-row-text">
+                                <div>
+                                    <strong>{{ permission.name }}</strong>
+                                </div>
+                                <div class="permission-description">{{ permission.description }}</div>
+                            </div>
+                        </div>
+                    } @empty {
+                        <div class="permission-description">nessun permesso da richiedere: li hai già tutti</div>
+                    }
+                </div>
+            }
+
+            <div class="permission-exp">scade il</div>
+
+            <p-datepicker
+                [(ngModel)]="requestExpDate"
+                dateFormat="dd/mm/yy"
+                placeholder="dd/mm/aaaa"
+                [showIcon]="true"
+                [showOnFocus]="true"
+                [iconDisplay]="'input'"
+                [minDate]="minExpDate"
+                appendTo="body"
+            />
+
+            @if( !!requestMessage() ) {
+                <p class="permission-message">{{ requestMessage() }}</p>
+            }
+
+            <div class="permission-send">
+                <p-button
+                    label="{{ 'richiedi' }}"
+                    type="button"
+                    [rounded]="true"
+                    [size]="'small'"
+                    [disabled]="!!requestInWaiting() || selectedRequestPermissions.length === 0 || !requestExpDate"
+                    (click)="requestPermissions()"
+                ></p-button>
+            </div>
+
+        }
+
+    </div>
+</p-drawer>
+
+
+<p-drawer
+    [(visible)]="isDelegatePermissionPanel"
+    position="bottom"
+    [modal]="true"
+    [dismissible]="true"
+    [showCloseIcon]="false"
+    [style]="{
+        height: '55vh',
+        borderTopLeftRadius: '24px',
+        borderTopRightRadius: '24px'
+      }"
+>
+    <div class="permission-drawer">
+
+        <div class="permission-drawer-title">Concedi permessi</div>
+
+        @if( !!delegateQRUrl() ) {
+
+            <div class="permission-qr">
+                <qrcode
+                    [qrdata]="delegateQRUrl()"
+                    [width]="220"
+                    [errorCorrectionLevel]="'M'"
+                ></qrcode>
+                <p>Fai inquadrare il codice a chi riceve i permessi</p>
+                <p class="permission-qr-address">{{ delegateQRUrl() }}</p>
+            </div>
+
+        } @else {
+
+            @if( !!delegateInWaiting() ) {
+                <div>
+                    <svg class="svg-icon inside-button" style="position: static; top: 1rem; left: 1.5rem;">
+                        <use href="#orologio-1-1"></use>
+                    </svg>
+                    <div class="heartbeat-flash">in attesa</div>
+                </div>
+            } @else {
+                <div class="permission-list">
+                    @for( permission of delegablePermissions(); track permission.name ) {
+                        <div class="permission-row">
+                            <div class="permission-row-check">
+                                <p-checkbox
+                                    [(ngModel)]="selectedDelegatePermissions"
+                                    [value]="permission.name"
+                                    size="small"
+                                    style="margin: 1rem;"
+                                />
+                            </div>
+                            <div class="permission-row-text">
+                                <div>
+                                    <strong>{{ permission.name }}</strong>
+                                </div>
+                                <div class="permission-description">{{ permission.description }}</div>
+                            </div>
+                        </div>
+                    } @empty {
+                        <div class="permission-description">nessun permesso da concedere</div>
+                    }
+                </div>
+            }
+
+            <div class="permission-exp">scade il</div>
+
+            <p-datepicker
+                [(ngModel)]="delegateExpDate"
+                dateFormat="dd/mm/yy"
+                placeholder="dd/mm/aaaa"
+                [showIcon]="true"
+                [showOnFocus]="true"
+                [iconDisplay]="'input'"
+                [minDate]="minExpDate"
+                appendTo="body"
+            />
+
+            @if( !!delegateMessage() ) {
+                <p class="permission-message">{{ delegateMessage() }}</p>
+            }
+
+            <div class="permission-send">
+                <p-button
+                    label="{{ 'concedi' }}"
+                    type="button"
+                    [rounded]="true"
+                    [size]="'small'"
+                    [disabled]="!!delegateInWaiting() || selectedDelegatePermissions.length === 0 || !delegateExpDate"
+                    (click)="delegatePermissions()"
+                ></p-button>
+            </div>
+
+        }
+
+    </div>
+</p-drawer>

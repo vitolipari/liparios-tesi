@@ -1,0 +1,517 @@
+<page-title
+    [title]="!!isInDetailsMode() ? 'Timer': ( !!isInEditMode() ? 'Modifica Timer' : 'Nuovo Timer' )"
+    [hasPlusButton]="false"
+    [hasMenuButton]="(!!isInDetailsMode() || !!isInEditMode())"
+    [menu]="timerPageMenu.template"
+></page-title>
+<page-menu
+    #timerPageMenu
+    (editClick)="editData()"
+    (duplicateClick)="duplicate()"
+    (deleteClick)="delete()"
+>
+</page-menu>
+<p-drawer
+    [(visible)]="openConfirmDeletion"
+    position="bottom"
+    [modal]="true"
+    [dismissible]="true"
+    [showCloseIcon]="false"
+    [style]="{
+        height: '55vh',
+        borderTopLeftRadius: '24px',
+        borderTopRightRadius: '24px'
+      }"
+>
+    <delete-confirm-component
+        [item]="detailsTimer"
+        [itemApiDelete]="deleteTimerByIDs"
+        [exitOnDelete]="exitToTimers"
+    ></delete-confirm-component>
+</p-drawer>
+
+
+<div
+    class="columns"
+    style="padding-top: 2rem; margin: 2rem auto; max-width: 640px;"
+>
+
+    @if(!!inWaiting()) {
+        <i class="pi pi-spin pi-spinner" style="font-size: 2rem"></i>
+    }
+    @else {
+
+        <div class="card flex justify-center signup-field">
+            <div class="flex flex-col gap-2 field" style="margin-bottom: 0px !important;">
+                <label for="name">Nome</label>
+                <input
+                    pInputText
+                    id="name"
+                    aria-describedby="name-help"
+                    placeholder="Nuova Timer"
+                    class="fixed-value-input"
+                    [(ngModel)]="timer.name"
+                    [readonly]="!!isInDetailsMode()"
+                    [disabled]="!!isInDetailsMode()"
+                />
+            </div>
+            <small id="name-help">Il nome della stanza o della zona.</small>
+            <!--
+            @if (!errors()?.name) {
+            } @else {
+                <small id="name-error" class="error-message">{{ '' }}</small>
+            }
+            -->
+        </div>
+    }
+
+
+    @if( !!isInDetailsMode() && !!detailsTimer && !inWaiting() ) {
+        <div class="quadrante">
+            <svg viewBox="0 0 100 100" style="transform: rotate(-90deg);">
+                <circle
+                    [attr.r]="circle.r"
+                    [attr.cx]="circle.x"
+                    [attr.cy]="circle.y"
+                    fill="none"
+                    stroke="var(--color-background-2)"
+                    [attr.stroke-width]="2 * circle.width / 3"
+                ></circle>
+                @for(arc of detailsTimer.arcs; track $index) {
+                    <path
+                        [attr.d]="arc"
+                        fill="none"
+                        stroke="var(--color-ambient-2)"
+                        [attr.stroke-width]="2 * circle.width / 3"
+                        stroke-linecap="butt"
+                    ></path>
+                }
+            </svg>
+
+            <app-anello-giornata
+                [alba]="6.75"
+                [tramonto]="18.2"
+                [spessore]="circle.width / 3"
+                [cx]="circle.x"
+                [cy]="circle.y"
+                [r]="(circle.r - circle.width) * 1.65"
+                [isNeon]="false"
+                [id]="'small-day-arc'"
+            ></app-anello-giornata>
+            <!--
+            -->
+        </div>
+    }
+    @else {
+
+        @if(!!inWaiting()) {
+            <p>in attesa</p>
+        }
+        @else {
+            <p>scala: {{ minuteScale }}min</p>
+
+            <div
+                class="card flex justify-center center-in-block"
+                style="width: 100%; height: 40px; display: flex; justify-content: space-around; margin-bottom: 1rem;"
+            >
+                <p-slider
+                    [(ngModel)]="minuteScale"
+                    [step]="5"
+                    [min]="5"
+                    [max]="60"
+                    (ngModelChange)="onSlide()"
+                    (onSlideEnd)="onSlideEnd()"
+                    class="w-56"
+                    style="height: 12px; width: 100%;"
+                />
+
+
+            </div>
+
+            <div class="quadrante">
+                <timer-wheel
+                    #ruota
+                    [minuteScale]="minuteScale"
+                    [timerDay]="dayTimer"
+                    (rotationChange)="getRotateChange($event)"
+                    (onTimerSet)="getTimerSet($event)"
+                    [isDebug]="isDebug"
+                ></timer-wheel>
+                <!--
+                ruota insieme alla ruota: scaleY(-1) porta la mezzanotte in basso e le ore in senso antiorario,
+                come i segmenti di timer-wheel; poi la stessa rotazione in gradi della ruota
+                -->
+                <app-anello-giornata
+                    [alba]="6.75"
+                    [tramonto]="18.2"
+                    [spessore]="24"
+                    [cx]="circle.x"
+                    [cy]="circle.y"
+                    [r]="36"
+                    [style.transform]="'rotate(' + ruota.rotation + 'deg) scaleY(-1)'"
+                    [style]="{opacity: 0.2}"
+                ></app-anello-giornata>
+            </div>
+        }
+
+
+    }
+
+
+
+    @if( !!isInDetailsMode() && !!detailsTimer && !inWaiting() ) {
+        <div class="slot-block">
+            <div class="block-title">Attivazioni</div>
+            @for( slot of detailsTimer.slots; track slot.id ) {
+                <div class="slot-row">
+                    <div class="">{{ (''+ slot.trigger_time) | slice:0:2 }}:{{ (''+ slot.trigger_time) | slice:2:4 }}</div>
+                    <div class="">•</div>
+                    <div class="">{{ (''+ slot.slot_until) | slice:0:2 }}:{{ (''+ slot.slot_until) | slice:2:4 }}</div>
+                </div>
+            }
+        </div>
+    }
+
+
+    <div>Settimana</div>
+
+    @if( !!isInDetailsMode() && !!detailsTimer && !inWaiting() ) {
+        <div class="block-row" style="width: 100%; justify-content: space-evenly; margin-bottom: 2rem;">
+            <div class="tag {{ detailsTimer.weekDays[0] ? 'enabled' : 'disabled' }}" >L</div>
+            <div class="tag {{ detailsTimer.weekDays[1] ? 'enabled' : 'disabled' }}" >Ma</div>
+            <div class="tag {{ detailsTimer.weekDays[2] ? 'enabled' : 'disabled' }}" >Me</div>
+            <div class="tag {{ detailsTimer.weekDays[3] ? 'enabled' : 'disabled' }}" >G</div>
+            <div class="tag {{ detailsTimer.weekDays[4] ? 'enabled' : 'disabled' }}" >V</div>
+            <div class="tag {{ detailsTimer.weekDays[5] ? 'enabled' : 'disabled' }}" >S</div>
+            <div class="tag {{ detailsTimer.weekDays[6] ? 'enabled' : 'disabled' }}" >D</div>
+        </div>
+    }
+    @else {
+        @if(!!inWaiting()) {
+            <p>in attesa</p>
+        }
+        @else {
+            <div class="block-row" style="width: 100%; justify-content: space-evenly; margin-bottom: 2rem;">
+                <div class="tag {{ !!timer.weekDays[0] ? 'enabled' : 'disabled' }}" (click)="operateWeekDay(0)">L</div>
+                <div class="tag {{ !!timer.weekDays[1] ? 'enabled' : 'disabled' }}" (click)="operateWeekDay(1)">Ma</div>
+                <div class="tag {{ !!timer.weekDays[2] ? 'enabled' : 'disabled' }}" (click)="operateWeekDay(2)">Me</div>
+                <div class="tag {{ !!timer.weekDays[3] ? 'enabled' : 'disabled' }}" (click)="operateWeekDay(3)">G</div>
+                <div class="tag {{ !!timer.weekDays[4] ? 'enabled' : 'disabled' }}" (click)="operateWeekDay(4)">V</div>
+                <div class="tag {{ !!timer.weekDays[5] ? 'enabled' : 'disabled' }}" (click)="operateWeekDay(5)">S</div>
+                <div class="tag {{ !!timer.weekDays[6] ? 'enabled' : 'disabled' }}" (click)="operateWeekDay(6)">D</div>
+            </div>
+        }
+    }
+
+
+    @if(!!inWaiting()) {
+        <p>in attesa</p>
+    }
+    @else {
+
+        <div class="block-row" style="margin-bottom: 2rem;">
+            <div>Festivi</div>
+            <div>
+                @if( !!isInDetailsMode() && !!detailsTimer ) {
+                    <switcher-component
+                        [isReadOnly]="true"
+                        [check]="!!detailsTimer.isHolidays"
+                    ></switcher-component>
+                }
+                @else {
+                    @if(!!inWaiting()) {
+                        <p>in attesa</p>
+                    }
+                    @else {
+                        <switcher-component
+                            [isReadOnly]="false"
+                            [check]="!!timer.isHolidays"
+                            (toggle)="setHolidays($event)"
+                        ></switcher-component>
+                    }
+                }
+            </div>
+        </div>
+
+
+        <div>a partire dal</div>
+        <div class="block-row" style="margin-bottom: 1rem;">
+            <p-datepicker
+                [(ngModel)]="timer.start"
+                dateFormat="dd/mm"
+                placeholder="dd/mm"
+                pInputMask="99/99"
+                [showIcon]="true"
+                inputId="icondisplay"
+                [showOnFocus]="true"
+                [iconDisplay]="'input'"
+                class="fixed-value-input input-like"
+                [readonlyInput]="!!isInDetailsMode()"
+                [disabled]="!!isInDetailsMode()"
+            />
+        </div>
+
+        <div>fino al</div>
+        <div class="block-row" style="">
+            <p-datepicker
+                [(ngModel)]="timer.end"
+                dateFormat="dd/mm"
+                placeholder="dd/mm"
+                pInputMask="99/99"
+                [showIcon]="true"
+                inputId="icondisplay"
+                [showOnFocus]="true"
+                [iconDisplay]="'input'"
+                class="fixed-value-input input-like"
+                [readonlyInput]="!!isInDetailsMode()"
+                [disabled]="!!isInDetailsMode()"
+            />
+        </div>
+
+
+        @if( !!isInDetailsMode() || !!isInEditMode() ) {
+            <div class="block-row" style="margin-top: 2rem;">
+                <div class="block-title">
+                    Dispositivi
+                </div>
+                <svg
+                    style="height: 1.5rem; width: 1.5rem;"
+                    (click)="openDevicePanel()"
+                >
+                    <use
+                        [attr.href]="'#icon-112'"
+                        >
+                    </use>
+                </svg>
+            </div>
+            @for( device of detailsTimer.devices; track device.id ) {
+
+                <device-block-component
+                    [device]="device"
+                    [noDetails]="false"
+                    [noNavigateToDetails]="false"
+                    [noDeviceStatus]="false"
+                    [isCheckable]="false"
+                ></device-block-component>
+                <!--
+                    [ngModel]="!!device.isOwned"
+                    (deviceToggle)="toggleSelctedDevice(device, $event)"
+                -->
+            }
+
+        }
+
+
+
+    }
+
+
+    @if( !isInDetailsMode() ) {
+        <div id="signup-button">
+            @if (!!inWaiting()) {
+                <svg
+                    class="svg-icon inside-button"
+                    style="position: static; top: 0.3rem; left: 1.5rem;"
+                >
+                    <use href="#orologio-1-1"></use>
+                </svg>
+            }
+            <p-button
+                label="{{ !!inWaiting() ? 'in attesa' : 'salva' }}"
+                type="submit"
+                [disabled]="!!inWaiting()"
+                [rounded]="true"
+                [size]="'small'"
+                [style]="{padding: '0px 20px 0px '+ ( !inWaiting() ? '20px' : '32px' ), marginTop: '2rem'}"
+                (click)="!inWaiting() ? (!!isInEditMode() ? updateTimer() : addNewTimer()) : null"
+            ></p-button>
+        </div>
+    }
+
+
+
+
+
+
+</div>
+
+
+<p-drawer
+    [(visible)]="isDevicePanel"
+    position="bottom"
+    [modal]="true"
+    [dismissible]="true"
+    [showCloseIcon]="false"
+    [style]="{
+        height: '55vh',
+        borderTopLeftRadius: '24px',
+        borderTopRightRadius: '24px'
+      }"
+>
+    <div
+        style="
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            width: 100%;
+        "
+    >
+
+
+
+            @if(!!isDeviceWaiting()) {
+                <div>
+                    <svg class="svg-icon inside-button" style="position: static; top: 1rem; left: 1.5rem;">
+                        <use href="#orologio-1-1"></use>
+                    </svg>
+                    <div class="heartbeat-flash">scanning...</div>
+                </div>
+            }
+            @else {
+
+                @if( groups.length > 0 ) {
+                    <div class="group-row">
+                        @for( group of groups; track group.id ) {
+                            <div
+                                class="group-chip"
+                                (click)="addDeviceGroups(group)"
+                            >{{ group.name }}</div>
+                        }
+                    </div>
+                }
+
+                @for( device of devices; track device.id ) {
+
+                    @if( (''+ device.category.id).trim().toLowerCase().indexOf('actuator') !== -1 ) {
+
+                        <div class="device-row">
+
+                            <div class="checkable-row">
+                                <p-checkbox
+                                    (onChange)="toggleSelctedDevice(device, $event)"
+                                    [binary]="true"
+                                    [ngModel]="!!device.isOwned"
+                                    size="small"
+                                    style="margin: 1rem;"
+                                />
+
+                                <!-- Icona ---------------------------------------------------------------------------------->
+                                @if( !!device.imgIcon ) {
+                                    <img class="device-row-img" [src]="device.imgIcon">
+                                }
+                                @else {
+                                    @if( !!device.emoj ) {
+                                        <div class="device-row-emoj">{{ itemEmojIcon( device.emoj ) }}</div>
+                                    }
+                                    @else {
+                                        <svg
+                                            class="device-row-svg"
+                                        >
+                                            <use
+                                                [attr.href]="'#' + (device.svgIcon ?? 'icon-602')"
+                                                [attr.xlink:href]="'#' + (device.svgIcon ?? 'icon-602')">
+                                                >
+                                            </use>
+                                        </svg>
+                                    }
+
+                                }
+                            </div>
+
+                            <div class="data-content">
+
+                                <div class="device-data-column">
+                                    <div>
+                                        <strong>{{ device.name }}</strong>
+                                    </div>
+                                    <div class="device-room-name">
+                                        {{ !!device.where[0] ? device.where[0].name : 'nessuna stanza' }}
+                                    </div>
+                                </div>
+
+                                <div class="device-comand-column">
+
+                                    @if( (''+ device.type.id).trim().toLowerCase().indexOf('curtain') !== -1 ) {
+                                        <div>slot</div>
+
+                                        <div class="slot-commands">
+
+                                            <svg
+                                                style="margin-right: 0.2rem; transform: rotate(180deg)"
+                                                (click)="selectSlotAction(device.id, 1)"
+                                                [class]="!!device.slotStart ? 'active': ''"
+                                            >
+                                                <use
+                                                    [attr.href]="'#icon-591'"
+                                                    [attr.xlink:href]="'#icon-591'"
+                                                >
+                                                </use>
+                                            </svg>
+
+                                            <svg
+                                                style="margin-right: 0.2rem; "
+                                                (click)="selectSlotAction(device.id, 2)"
+                                                [class]="!!device.slotEnd ? 'active': ''"
+                                            >
+                                                <use
+                                                    [attr.href]="'#icon-591'"
+                                                >
+                                                </use>
+                                            </svg>
+
+
+                                        </div>
+                                    }
+
+                                </div>
+
+                            </div>
+
+
+
+                        </div>
+                    }
+
+                }
+            }
+
+
+
+
+
+
+
+        @if( !!isInLinkTimerInWaiting() ) {
+            <div style="margin-top: 2rem;">
+                <div
+                    style="
+                        cursor: pointer;
+                        font-family: var(--page-font);
+                        font-size: var(--main-font-size);
+                        color: var(--color-text-2);
+                        background: var(--color-background-3);
+                        border-radius: 100px;
+                        padding: 0.1rem 1rem;
+                    "
+                >in attesa</div>
+            </div>
+        }
+        @else {
+            <div style="margin-top: 2rem;">
+                <div
+                    style="
+                        cursor: pointer;
+                        font-family: var(--page-font);
+                        font-size: var(--main-font-size);
+                        color: var(--color-text-2);
+                        background: var(--color-background-3);
+                        border-radius: 100px;
+                        padding: 0.1rem 1rem;
+                    "
+                    (click)="!!isConfirmable() ? confirmDeviceLinkedTimer() : null"
+                >conferma</div>
+            </div>
+        }
+    </div>
+</p-drawer>

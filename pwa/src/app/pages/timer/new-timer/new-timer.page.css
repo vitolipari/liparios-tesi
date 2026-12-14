@@ -1,0 +1,310 @@
+:host {
+    width: 90% !important;
+    display: block;
+    margin: 0rem auto;
+}
+
+
+SPAN.p-slider-handle,
+::ng-deep span.p-slider-handle
+{
+    opacity: 0 !important;
+}
+
+::ng-deep .p-slider
+{
+    background-color: var(--color-ambient-1);
+}
+
+
+
+.block-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-self: center;
+    align-items: center;
+    width: 100%;
+
+}
+
+.block-row > div.tag {
+    border: solid 0.5px var(--color-background-2);
+    padding: 0rem 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    width: calc(100% / 8);
+    margin: 0rem 0.2rem;
+    justify-content: center;
+    align-content: center;
+    align-items: center;
+    display: flex;
+}
+
+.block-row > div.tag.enabled {
+    background: #0aff97;
+}
+
+::ng-deep.input-like,
+.p-input-text
+{
+    background: var(--color-background-3) !important;
+    border-color: var(--color-background-2) !important;
+    color: var(--p-inputtext-color);
+}
+
+
+::ng-deep app-anello-giornata {
+    /*position: relative;*/
+    /*top: -330px;*/
+    /*z-index: -1;*/
+    /*opacity: 0.3;*/
+}
+
+
+.quadrante {
+    display: grid;
+    max-width: 640px;
+    width: calc(100% / 1.42);
+    align-items: center;
+    grid-area: 1 / 1;
+    margin: 0rem auto;
+}
+
+.quadrante > svg,
+.quadrante > app-anello-giornata,
+.quadrante > timer-wheel
+{
+    grid-area: 1 / 1;
+}
+
+/* alto quanto il suo svg e non quanto timer-wheel (che ha anche i pulsanti): così ruota attorno al centro */
+.quadrante > app-anello-giornata {
+    align-self: start;
+}
+
+::ng-deep app-anello-giornata {
+    z-index: -1;
+    opacity: 0.3;
+}
+
+::ng-deep timer-wheel  {
+    z-index: 1;
+}
+
+::ng-deep app-anello-giornata svg {
+    display: block;
+}
+
+::ng-deep #anello-small-day-arc {
+    opacity: 0.2;
+}
+
+
+
+
+.slot-block {
+    display: flex;
+    flex-direction: column;
+    margin: 2rem auto;
+    align-items: center;
+    min-width: 100%;
+}
+
+.slot-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    background: var(--color-background-3);
+    border-radius: 6px;
+    margin: 0.1rem auto;
+    width: 100%;
+    max-width: 95cqw;
+    padding: 0.6rem;
+    height: 2.5rem;
+    font-family: var(--page-font);
+    font-size: var(--main-font-size);
+    color: var(--color-text-2);
+}
+
+.block-title {
+    font-family: var(--page-font);
+    font-size: var(--main-font-size);
+    color: var(--color-text-2);
+    align-self: flex-start;
+}
+
+
+/* gruppi nel pannello dei dispositivi del timer: un tocco spunta i loro attuatori */
+.group-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    width: 100%;
+    margin-bottom: 0.6rem;
+}
+
+.group-chip {
+    cursor: pointer;
+    font-family: var(--page-font);
+    font-size: var(--main-font-size);
+    color: var(--color-text-2);
+    background: var(--color-background-3);
+    border-radius: 100px;
+    padding: 0.1rem 1rem;
+}
+
+.device-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    max-width: 100%;
+    width: 100%;
+    background: var(--color-background-3);
+    border-radius: 0.4rem;
+    margin-bottom: 0.2rem;
+    padding: 0.4rem 1rem;
+}
+
+.checkable-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.device-row-emoj {
+    font-size: 2.5rem;
+    margin: 0rem 1rem 0rem 0rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 3rem;
+    height: 3.5rem;
+    align-items: center;
+}
+
+
+.data-content {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    flex: 1;
+    /*margin-top: 0.5rem;*/
+}
+
+
+.device-data-column
+{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    width: 100%;
+    align-items: flex-start;
+    flex: 2;
+}
+
+
+.device-comand-column
+{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    width: 100%;
+    align-items: center;
+    flex: 1;
+}
+
+.device-room-name {
+    font-size: var(--tiny-font-size) !important;
+}
+
+
+.device-comand-column > DIV > SVG,
+.device-comand-column > DIV > svg
+{
+    width: 1.5rem;
+    height: 1.5rem;
+    background: var(--color-background-2);
+    border-radius: 100rem;
+    padding: 0.25rem;
+}
+
+
+
+.device-comand-column > DIV > SVG.active,
+.device-comand-column > DIV > svg.active
+{
+    background: var(--color-evident-2);
+    color: var(--theme-color-for-gradient-70);  /* forse al contrario */
+}
+
+
+.slot-commands {
+    min-width: 4rem;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+/*
+.device-data-row,
+.device-comand-row
+{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    align-items: flex-start;
+}
+
+.device-data-row > DIV,
+.device-comand-row > DIV
+{
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.device-row-img {}
+
+
+.device-row-svg {}
+
+.device-comand-row {}
+
+
+
+.device-data-row > DIV,
+.device-comand-row > DIV,
+.device-data-row > DIV > DIV,
+.device-comand-row > DIV > DIV
+{
+    font-family: var(--page-font);
+    font-size: var(--main-font-size);
+    color: var(--color-text-2);
+}
+
+
+*/
+
+
+::ng-deep timer-wheel svg,
+::ng-deep app-anello-giornata svg
+{
+    /*margin: 0rem auto;*/
+    /*display: block;*/
+    /*display: flex;*/
+    /*flex-direction: column;*/
+    /*justify-content: flex-start;*/
+    /*align-items: center;*/
+    /*max-width: calc(100% / 1.42);*/
+    /*display: grid;*/
+    /*grid-template-columns: 1fr auto;*/
+    /*gap: 16px;*/
+    /*align-items: center;*/
+}

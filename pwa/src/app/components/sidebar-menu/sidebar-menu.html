@@ -1,0 +1,119 @@
+
+<div>
+    <!-- scenari ------------------------------------------------------------------>
+    <section
+        class="{{
+            (
+                (router.url.indexOf('/scenarios-page') !== -1)
+                || (router.url.indexOf('/scenario-page') !== -1)
+            )
+                ? 'current'
+                : ''
+        }}"
+        (click)="gotoPage('/scenarios-page')"
+    >
+        <svg
+            class="svg-icon"
+        >
+            <use href="#scenario_icon_1"></use>
+            <!--                <use href="#scenario_icon_2"></use>-->
+            <!--                <use href="#scenario_icon_3"></use>-->
+        </svg>
+        <label>Scenari</label>
+    </section>
+
+
+
+    <!-- dispositivi ----------------------------------------------------------------->
+    <section
+        class="{{
+            (
+                (router.url.indexOf('/devices-page') !== -1)
+                || (router.url.indexOf('/device-details') !== -1)
+            )
+                ? 'current'
+                : ''
+        }}"
+        (click)="gotoPage('/devices-page')"
+    >
+        <svg
+            class="svg-icon"
+        >
+            <!--        <use href="#devices-list-icon-1"></use>-->
+            <use href="#icon-581"></use>
+            <!--                    <use href="#devices-list-icon-2"></use>-->
+            <!--                    <use href="#devices-list-icon-3"></use>-->
+        </svg>
+        <label>Dispositivi</label>
+    </section>
+
+
+
+
+    <!-- timer ------------------------------------------------------------------------->
+    <section
+        class="{{
+            (
+                (router.url.indexOf('/timers-page') !== -1)
+                || (router.url.indexOf('/timer-page') !== -1)
+            )
+                ? 'current'
+                : ''
+        }}"
+        (click)="gotoPage('/timers-page')"
+    >
+        <svg
+            class="svg-icon"
+        >
+            <use href="#timer_icon_1"></use>
+            <!--                <use href="#timer_icon_2"></use>-->
+        </svg>
+        <label>Timer</label>
+    </section>
+
+
+
+
+
+
+    <!-- stanze ------------------------------------------------------------------------->
+    @if (hasPermission('READ_ROOMS')) {
+        <section
+            class="{{
+                (
+                    (router.url.indexOf('/rooms-page') !== -1)
+                    || (router.url.indexOf('/room-page') !== -1)
+                )
+                    ? 'current'
+                    : ''
+            }}"
+            (click)="gotoPage('/rooms-page')"
+        >
+            <svg
+                class="svg-icon"
+            >
+                <use href="#Door02"></use>
+                <!--                <use href="#timer_icon_2"></use>-->
+            </svg>
+            <label>Stanze</label>
+        </section>
+    }
+
+
+    <!-- sequence ------------------------------------------------------------------------->
+
+
+</div>
+<div>
+    <!--credentials-->
+    <img
+        class="lipariStudiosLogo {{ ((router.url === '/credentials') || (router.url === '/credentials')) ? 'current': '' }}"
+        (click)="gotoPage('/credentials')"
+        [src]="lipariStudiosImage()"
+    >
+</div>
+
+
+
+
+

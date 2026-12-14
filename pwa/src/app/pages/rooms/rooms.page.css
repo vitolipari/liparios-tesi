@@ -1,0 +1,192 @@
+/* desktop */
+@media
+only screen
+and (min-width: 1024px) {
+    ::ng-deep.app-content {
+        width: calc(60cqw - 2rem) !important;
+        max-width: 1024px !important;
+    }
+}
+
+
+
+/* tablet */
+@media
+only screen
+and (min-width: 640px)
+and (max-width: 1023.98px)
+{
+    ::ng-deep.app-content {
+        max-width: calc(75cqw - 2rem) !important;
+        max-width: 1024px !important;
+    }
+}
+
+
+
+
+
+
+
+/* div che contiene le stanze */
+.rooms {
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+    justify-content: flex-start;
+    min-width: calc(100% - 2rem);
+    align-items: center;
+    margin: 1rem;
+}
+
+.room-block::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        var(--theme-color-inverse-for-gradient-0) 0%,
+        var(--theme-color-inverse-for-gradient-50) 50%,
+        var(--theme-color-inverse-for-gradient-70) 100%
+    );
+    pointer-events: none;
+}
+
+.room-block {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 10rem;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    margin-bottom: 1.5rem;
+}
+/* l'immagine riempie il blocco e viene ritagliata, senza deformarsi */
+.room-block > IMG {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+/* nome e dispositivi sovrapposti al fondo dell'immagine */
+.room-block-info {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    bottom: 0rem;
+}
+.room-block-info > DIV,
+.room-block-info > LABEL
+{
+    color: var(--color-background-1);
+    font-family: var(--page-font);
+    font-size: var(--main-big-font-size);
+    text-shadow: var(--color-ambient-1) 0px 0px 10px;
+    z-index: 10;
+}
+
+
+.top-info-container {
+    position: absolute;
+    top: 0rem;
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    padding: 1rem;
+    justify-content: space-between;
+}
+
+
+.top-info-container > DIV {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.top-info-container > DIV > * {
+    margin-bottom: 0.5rem;
+}
+
+/* il gauge della potenza largo quanto il suo div (senza, resta a 20rem); il margine superiore lascia spazio alla lancetta */
+.top-info-container gauge-metered {
+    --gauge-width: calc(100% + 1.5rem);
+    --lancetta-height: 0.1rem;
+    margin-top: -0.2rem;
+    background: var(--small-opacity-theme-color);
+    padding: 1rem;
+    border-radius: 0.5rem;
+    backdrop-filter: blur(2px);
+    height: 3.2rem;
+}
+
+
+::ng-deep .lancetta {
+    height: calc(var(--lancetta-height) + 0rem) !important;
+    width: calc(50% + 0rem) !important;
+    background: var(--theme-color) !important;
+}
+
+::ng-deep #TemperatureFill > path,
+::ng-deep #TemperatureFill > PATH
+{
+    /*fill: var(--theme-color);*/
+    fill: var(--inverse-theme-color);
+}
+
+::ng-deep #temperature_01 > g > path,
+::ng-deep #temperature_01 > G > PATH
+{
+    /*stroke: var(--theme-color);*/
+    /*fill: var(--middle-opacity-theme-color);*/
+    stroke: var(--inverse-theme-color);
+    fill: var(--middle-opacity-inverse-theme-color);
+}
+
+
+.group-state {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    /*flex-wrap: wrap-reverse;*/
+    flex-wrap: wrap;
+    /*flex: 1;*/
+    height: 100%;
+    margin-left: 0.5rem;
+    /*margin-right: 0.75rem;*/
+    margin-top: -0.5rem;
+
+    background: var(--small-opacity-theme-color);
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    backdrop-filter: blur(5px);
+}
+
+.group-state > DIV {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    /*align-items: flex-end;*/
+    align-items: center;
+}
+
+.group-state > DIV > SGV,
+.group-state > DIV > svg
+{
+    height: 1.5rem;
+    width: 2rem;
+}
+
+.group-state > DIV > DIV {
+    font-family: var(--page-font);
+    font-size: var(--main-font-size);
+    /*color: var(--color-text-0);*/
+    color: var(--color-text-2);
+    text-shadow: var(--theme-color) 0px 0px 5px;
+    /*text-shadow: var(--inverse-theme-color) 0px 0px 5px;*/
+}

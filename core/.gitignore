@@ -1,0 +1,9 @@
+liparios.env
+
+# file locali da non committare
+node_modules/
+certs/
+*.log
+*.pcap
+.env.dev.local
+src/modules/device/tuya/private.txt

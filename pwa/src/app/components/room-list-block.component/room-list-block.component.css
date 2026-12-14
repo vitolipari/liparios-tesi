@@ -1,0 +1,78 @@
+:host {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--color-background-3);
+    border-radius: 4px;
+    margin: 0rem auto;
+    min-width: 10cqw;
+    width: 100%;
+    max-width: 95cqw;
+    padding: 0rem;
+    height: 4rem;
+    font-size: var(--main-font-size);
+    color: var(--color-text-2);
+    overflow: hidden;
+}
+
+/* div che contiene le stanze */
+.rooms {
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+    justify-content: flex-start;
+    min-width: calc(100% - 2rem);
+    align-items: center;
+    margin: 1rem;
+}
+
+.room-block::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        var(--theme-color-inverse-for-gradient-0) 0%,
+        var(--theme-color-inverse-for-gradient-50) 50%,
+        var(--theme-color-inverse-for-gradient-70) 100%
+    );
+    pointer-events: none;
+}
+
+.room-block {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    cursor: pointer;
+}
+/* l'immagine riempie il blocco e viene ritagliata, senza deformarsi */
+.room-block > IMG {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+/* nome e dispositivi sovrapposti al fondo dell'immagine */
+.room-block-info {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    bottom: 0rem;
+}
+.room-block-info > DIV,
+.room-block-info > LABEL
+{
+    color: var(--color-background-1);
+    font-family: var(--page-font);
+    font-size: var(--main-big-font-size);
+    text-shadow: var(--color-ambient-1) 0px 0px 10px;
+    z-index: 10;
+}

@@ -1,0 +1,360 @@
+
+<page-title
+    [title]="'Dispositivi'"
+    [hasPlusButton]="true"
+    [iconID]="'icon-521'"
+    (plusButtonClick)="addFromTitle()"
+></page-title>
+
+
+<p-tabs [value]="value">
+    <p-tablist>
+        <p-tab value="device" (click)="activeTab('device')">
+            <div>
+                <svg>
+                    <use
+                        [attr.href]="'#icon-587'"
+                        [attr.xlink:href]="'#icon-587'"
+                        ></use>
+                </svg>
+                @if( value === 'device' ) {
+                    <b>Dispositivi</b>
+                }
+                @else {
+                    <span>Dispositivi</span>
+                }
+            </div>
+        </p-tab>
+        <p-tab value="groups" (click)="activeTab('groups')">
+            <div>
+                <svg>
+                    <use
+                        [attr.href]="'#icon-541'"
+                        ></use>
+                </svg>
+                @if( value === 'groups' ) {
+                    <b>Gruppi</b>
+                }
+                @else {
+                    <span>Gruppi</span>
+                }
+            </div>
+        </p-tab>
+        <p-tab
+            value="network"
+            (click)="startScan()"
+            (click)="activeTab('network')"
+            [disabled]="(!hasPermission('READ_NETWORK_DEVICES'))"
+        >
+            <div>
+                <svg>
+                    <use
+                        [attr.href]="'#icon-585'"
+                        ></use>
+                </svg>
+                @if( value === 'network' ) {
+                    <b>Rete</b>
+                }
+                @else {
+                    <span>Rete</span>
+                }
+                @if (!hasPermission('READ_NETWORK_DEVICES')) {
+                    <img
+                        class="tab-locked-image"
+                        [src]="lockedImage()"
+                    >
+                }
+
+            </div>
+        </p-tab>
+    </p-tablist>
+    <p-tabpanels>
+        <p-tabpanel value="device">
+            @if (devicesLoading()) {
+                <p>Caricamento dispositivi…</p>
+            } @else if (devicesError()) {
+                <p class="devices-error">{{ devicesError() }}</p>
+            } @else if (devices().length === 0) {
+                <p>Nessun dispositivo registrato.</p>
+            } @else {
+                <div class="registered-devices">
+
+                    <div style="display: flex; justify-content: flex-end; flex-direction: row;">
+                        <div
+                            style="
+                                display: flex;
+                                justify-content: flex-end;
+                                flex-direction: row;
+                                padding: 0.2rem 1rem;
+                                background: var(--color-background-2);
+                                border-radius: 100px;
+                            "
+                            (click)="goToMatterPage()"
+                        >
+                            <svg
+                                style="
+                                    opacity: 1;
+                                    margin: 0rem 0.5rem 0rem 0rem;
+                                    height: 100%;
+                                    width: 1rem;
+                                    aspect-ratio: 1/1;
+                                    object-fit: contain;
+                                "
+                            >
+                                <use
+                                    [attr.href]="'#icon-615'"
+                                ></use>
+                            </svg>
+                            <span>Matter</span>
+                        </div>
+                    </div>
+
+
+                    <div class="device tablet desktop device-grid-container">
+                        @for(zone of deviceZones(); track zone.room.id) {
+                            <div>{{ (zone.room.name === 'Nessuna Stanza') ? '' : zone.room.name }}</div>
+
+                            @for (device of zone.devices; track device.id) {
+
+                                <device-grid-component
+                                    [device]="device"
+                                ></device-grid-component>
+
+                            }
+
+                        }
+                    </div>
+
+
+                    <div class="device mobile">
+                        @for(zone of deviceZones(); track zone.room.id) {
+                            <div>{{ (zone.room.name === 'Nessuna Stanza') ? '' : zone.room.name }}</div>
+
+
+                            @for (device of zone.devices; track device.id) {
+
+                                <device-block-component
+                                    [device]="device"
+                                    [noDetails]="false"
+                                    [noNavigateToDetails]="false"
+                                ></device-block-component>
+
+                            }
+                        }
+                    </div>
+
+
+                </div>
+            }
+        </p-tabpanel>
+        <p-tabpanel value="groups">
+            @if( !!isGroupsInSelection() ) {
+                <div id="delete-button">
+                    @if (!!isGroupsDeleteInWaiting()) {
+                        <svg class="svg-icon inside-button" style="position: static; top: 1rem; left: 1.5rem;">
+                            <use href="#orologio-1-1"></use>
+                        </svg>
+                    }
+                    @else {
+                        <svg
+                            class="svg-icon inside-button"
+                            style="position: static; top: 0rem; left: 2rem;"
+                        >
+                            <use href="#icon-102"></use>
+                        </svg>
+                    }
+                    <p-button
+                        label="{{ !!isGroupsDeleteInWaiting() ? 'in attesa' : 'elimina selezionati' }}"
+                        type="submit"
+                        [disabled]="!!isGroupsDeleteInWaiting()"
+                        [rounded]="true"
+                        [size]="'small'"
+                        [style]="{
+                            padding: '0px 20px 0px '+ ( !isGroupsDeleteInWaiting() ? '20px' : '32px' ),
+                            background: 'var(--dark-red-color)',
+                            border: 'none',
+                            paddingLeft: '2rem'
+                        }"
+                        (click)="deleteMultiGroup()"
+                    ></p-button>
+                </div>
+            }
+
+            @if (groupsLoading()) {
+                <p>Caricamento gruppi…</p>
+            } @else if (groupsError()) {
+                <p class="devices-error">{{ groupsError() }}</p>
+            } @else if (groups().length === 0) {
+                <p>Nessun gruppo registrato.</p>
+            } @else {
+                <div class="registered-devices">
+                    @for (group of groups(); track group.id) {
+                        <div class="device-row group-row" (click)="gotoDetailsGroup(group)">
+                            @if(!!isGroupsInSelection()) {
+                                <div>
+                                    <p-checkbox
+                                        (onChange)="toggleSelectedGroup(group, $event)"
+                                        (click)="stopPropagation($event)"
+                                        [binary]="true"
+                                        size="small"
+                                        style="margin: 1rem;"
+                                    />
+                                </div>
+                            }
+                            <svg class="device-row-svg">
+                                <use
+                                    [attr.href]="'#icon-541'"
+                                    [attr.xlink:href]="'#icon-541'">
+                                </use>
+                            </svg>
+                            <div
+                                class="device-row-info"
+                                (longPress)="onGroupLongPress(group)"
+                            >
+                                <div>
+                                    <strong>{{ group.name }}</strong>
+                                </div>
+                                <div class="device-row-data">
+                                    <div class="device-mac description">{{ group.description }}</div>
+                                </div>
+                            </div>
+
+                            <div class="group-state">
+                                @for(status of group.statusList; track $index) {
+
+                                    @if( status.channel !== 'output' ) {
+                                        <div>
+                                            @if (status.channel === 'temperature') {
+                                                <svg #temperatureIcon>
+                                                    <use
+                                                        [attr.href]="'#TemperatureFill'"
+                                                        >
+                                                    </use>
+                                                </svg>
+                                            }
+                                            @if (status.channel === 'humidity') {
+                                                <svg #humidityIcon>
+                                                    <use
+                                                        [attr.href]="'#temperature_01'"
+                                                        >
+                                                    </use>
+                                                </svg>
+                                            }
+                                            @if (status.channel === 'power') {
+                                                <!-- 243 -->
+                                                <svg #powerIcon>
+                                                    <use
+                                                        [attr.href]="'#icon-243'"
+                                                    >
+                                                    </use>
+                                                </svg>
+                                            }
+                                            @if (status.channel === 'energy') {
+                                                <svg #energyIcon>
+                                                    <use
+                                                        [attr.href]="'#icon-272'"
+                                                    >
+                                                    </use>
+                                                </svg>
+                                            }
+                                            @if (status.channel === 'liquidLevel') {}
+                                            @if (status.channel === 'lightLevel') {}
+                                            @if (status.channel === 'windLevel') {}
+                                            <div>{{ status.averageValue | number: '2.2-2' }}&nbsp;</div>
+
+                                            @switch (status.channel) {
+                                                @case('temperature') {
+                                                    <div>ºC</div>
+                                                }
+                                                @case('humidity') {
+                                                    <div>%</div>
+                                                }
+                                                @case('power') {
+                                                    <div>W</div>
+                                                }
+                                                @case('energy') {
+                                                    <div>Wh</div>
+                                                }
+
+                                            }
+
+                                        </div>
+                                    }
+
+                                }
+                            </div>
+
+
+                            <div
+                                class="group-action"
+                            >
+                                <div class="device-mac" style="margin-bottom: 1.2rem;">{{ groupDeviceCount(group) }} dispositivi</div>
+
+                                <switcher-component
+                                    [isReadOnly]="false"
+                                    [style]="'transform: rotate(270deg);'"
+                                    [check]="!!groupOutputStatus(group)"
+                                    [inWait]="isGroupOutputStatusInWaiting(group)"
+                                    (toggle)="switchGroupAction(group, $event)"
+                                ></switcher-component>
+
+                            </div>
+
+
+
+                        </div>
+                    }
+                </div>
+            }
+        </p-tabpanel>
+        <p-tabpanel
+            value="network"
+        >
+            <div>
+                <H4>dispositivi in rete</H4>
+                @if( !!isInScanning() ){
+                    <div class="heartbeat-flash">scanning...</div>
+                }
+                @else {
+                    @for (ipDevice of ipDevices; track ipDevice) {
+                        <device-ip-block
+                            [ipDevice]="ipDevice"
+                        >
+                        </device-ip-block>
+                    }
+                }
+            </div>
+        </p-tabpanel>
+    </p-tabpanels>
+</p-tabs>
+
+
+
+
+@if( deviceDataTreePanelOpen() ) {
+    <div
+        class="floating-panel-backpan"
+        (click)="newDeviceDataTreePanelClose()"
+    >
+        <div
+            class="floating-panel"
+        >
+            <div>
+                <svg><use href="#icon-215"></use></svg>
+                <strong>Dati Nuovo Dispositivo</strong>
+                <svg
+                    id="copy-newDevice-data-tree-icon-button"
+                    (click)="copyNewDeviceData($event)"
+                >
+                    @if(!isCopied()) {
+                        <use href="#icon-106"></use>
+                    }
+                    @else {
+                        <use href="#icon-46"></use>
+                    }
+                </svg>
+            </div>
+            <pre>{{ deviceDataTreePanelOpen() | json }}</pre>
+        </div>
+    </div>
+}

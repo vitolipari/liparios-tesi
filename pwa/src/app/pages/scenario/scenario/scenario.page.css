@@ -1,0 +1,195 @@
+.row-field {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    max-width: 640px;
+    width: 100%;
+    margin: 0.3rem auto;
+    background: var(--color-background-3);
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    align-items: center;
+}
+
+.fixed-value-input {
+    max-width: 50%;
+}
+
+
+
+.fixed-value-input {
+    background: var(--color-background-2) !important;
+}
+
+::ng-deep.switch-component-container {
+    margin-right: 0rem !important;
+}
+
+#top-bar {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    /*align-items: center;*/
+    align-items: first baseline;
+    width: 100%;
+    min-width: 100%;
+    margin-bottom: 1rem;
+    /*padding: 0rem 1rem;*/
+}
+
+.scenario.trigger {
+    flex: 1;
+}
+
+.scenario.small-text {
+    font-size: var(--tiny-font-size);
+    align-self: center;
+}
+
+.scenario.name {
+    font-weight: bold;
+}
+
+.scenario.channel {}
+
+.trigger-comand {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    max-width: 33%;
+    align-items: center;
+}
+
+.trigger-comand > DIV {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    width: 100%;
+}
+
+.trigger-comand > DIV > DIV {
+    margin: 0rem 0.1rem 0rem 0.3rem;
+}
+
+.device-row-emoj {
+    font-size: 2.2rem;
+    margin-right: 1.2rem;
+}
+
+
+.event-block {
+    width: 100%;
+    height: 33vh;
+    overflow: auto;
+}
+
+::ng-deep .p-select {
+    max-width: 100%;
+}
+
+.orologio-attesa {
+    display: flex;
+    flex-direction: row;
+    height: 15vh;
+    justify-content: space-evenly;
+    width: 50%;
+    margin: 0rem auto;
+    align-items: center;
+}
+
+.timed-action-comand {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+
+.timed-action-comand > DIV {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    margin: 0.1rem 0rem;
+}
+
+.timed-action-comand > DIV > DIV {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    flex: 0;
+}
+
+.timed-action-comand > DIV > DIV > SVG,
+.timed-action-comand > DIV > DIV > svg
+{
+    height: 20px !important;
+    width: 20px !important;
+    margin-right: 0.5rem;
+}
+
+
+.timed-action-input {
+    background: var(--color-background-2);
+    color: var(--color-text-1);
+    font-family: var(--main-font);
+    font-size: var(--tiny-font-size);
+    padding: 0.3rem;
+    min-width: 3rem;
+    max-width: 5rem;
+}
+
+.timed-action-unit {
+    color: var(--color-text-1);
+    font-family: var(--main-font);
+    font-size: var(--tiny-font-size);
+    margin-left: 0.2rem;
+}
+
+.block-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-self: center;
+    align-items: center;
+    width: 100%;
+    /*margin-top: 2rem;*/
+}
+
+.block-row > div.tag {
+    border: solid 0.5px var(--color-background-2);
+    padding: 0rem 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    width: calc(100% / 8);
+    margin: 0rem 0.2rem;
+    justify-content: center;
+    align-content: center;
+    align-items: center;
+    display: flex;
+}
+
+.block-row > div.tag.enabled {
+    background: #0aff97;
+}
+
+::ng-deep.input-like,
+.p-input-text
+{
+    background: var(--color-background-3) !important;
+    border-color: var(--color-background-2) !important;
+    color: var(--p-inputtext-color);
+}
+
+.sub-row,
+.sub-row > *,
+.week-days,
+.week-days,
+.has-holidays,
+.has-holidays.active
+{
+    font-size: var(--tiny-font-size);
+    color: var(--color-text-1);
+    font-family: var(--page-font);
+}

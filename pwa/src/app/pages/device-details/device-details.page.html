@@ -1,0 +1,1577 @@
+<page-title
+    [iconID]="'icon-532'"
+    [title]="'Dispositivo'"
+    [hasPlusButton]="false"
+    [hasMenuButton]="true"
+    [menu]="devicePageMenu.template"
+></page-title>
+<page-menu
+    #devicePageMenu
+    (editClick)="editData()"
+    (duplicateClick)="duplicate()"
+    (deleteClick)="delete()"
+>
+</page-menu>
+<p-drawer
+    [(visible)]="openConfirmDeletion"
+    position="bottom"
+    [modal]="true"
+    [dismissible]="true"
+    [showCloseIcon]="false"
+    [style]="{
+        height: '55vh',
+        borderTopLeftRadius: '24px',
+        borderTopRightRadius: '24px'
+      }"
+>
+    <delete-confirm-component
+        [item]="device()"
+        [itemApiDelete]="deleteDeviceByIDs"
+        [exitOnDelete]="exit"
+    ></delete-confirm-component>
+</p-drawer>
+<p-drawer
+    [(visible)]="openEditDevice"
+    position="bottom"
+    [modal]="true"
+    [dismissible]="true"
+    [showCloseIcon]="false"
+    [style]="{
+        height: '70vh',
+        borderTopLeftRadius: '24px',
+        borderTopRightRadius: '24px'
+      }"
+>
+    @if( openEditDevice ) {
+        <device-edit-component
+            [device]="device()"
+            [exitOnSave]="exitOnEdit"
+        ></device-edit-component>
+    }
+</p-drawer>
+
+@if( !deviceWaiting() ) {
+
+
+    <div class="top-part">
+        <div class="icon">
+            {{ itemEmojIcon(device().emoj) }}
+            <div class="rounded-tag">{{ device().type.id }}</div>
+        </div>
+        <div>
+            <div class="device-name">{{ device().name }}</div>
+            <div class="device-info">{{ device().mac }}</div>
+            <div class="device-info">{{ device().ip }}</div>
+            <div style="width: 1.25rem; ">
+                @if( wifiSignalInOpacityRange(device()) < 0.3 ) {
+                    <svg
+                        class="svg-icon inside-device-list-status"
+                        style="height: 1.25rem; width: 1.25rem; opacity: 0.1;"
+                    >
+                        <use href="#icon-519"></use>
+                    </svg>
+                }
+                @else {
+                    <svg
+                        class="svg-icon inside-device-list-status"
+                        [style]="'opacity: '+ wifiSignalInOpacityRange(device()) +';'"
+                        style="height: 1.25rem; width: 1.25rem;"
+                    >
+                        <use href="#signal"></use>
+                    </svg>
+                    <div class="wifi-signal-line-container" [style]="'width: 100%; opacity: '+ ((wifiSignalInOpacityRange(device()) > 0.1) ? '1;': '0;')">
+                        <div class="wifi-signal-line" [style]="'width: '+ (wifiSignalInOpacityRange(device()) * 100) +'%;'"></div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+
+    <!-- comando accensione: sempre sul canale output (anche ritardo e durata); il robot Matter non lo ha -->
+    @if( device().channel.includes('output') ) {
+        @switch (device().type.id) {
+
+            @case ('SWITCH')
+            @case ('METERED_SWITCH')
+            @case ('METERED_DIMMER')
+            @case ('POWER_METER')
+            @case ('SENSING_AIR_CONDITIONER')
+            @case ('DIMMER')
+            @case ('COLOR_DIMMER')
+            @case ('AIR_CONDITIONER')
+            @case ('THERMOSTAT')
+            @case ('ROBOT_VACUUM')
+            @case ('TV')
+            @case ('DOOR')
+            @case ('GATE')
+            @case ('ENERGY_METER')
+            {
+                <div class="comand-slider-container">
+                    <div class="action-comand-container {{ !!isRunning(device()) ? 'is-running' : '' }}">
+
+                        @if( !!isDeviceActionInWaiting() ) {
+                            <svg class="action-comand">
+                                <use href="#orologio-1-1"></use>
+                            </svg>
+                        }
+                        @else {
+                            @if( !!isRunning(device()) ) {
+                                <svg
+                                    class="action-comand is-running"
+                                    (click)="switchAction(device(), false)"
+                                >
+                                    <use
+                                        href="#circle-inside-circle"
+                                    ></use>
+                                </svg>
+                            }
+                            @else {
+                                <svg
+                                    class="action-comand"
+                                    (click)="switchAction(device(), true)"
+                                >
+                                    <use
+                                        href="#line-inside-circle"
+                                    ></use>
+                                </svg>
+                            }
+                        }
+
+                    </div>
+
+                    <!--
+                    <div class="actionTimed-container">
+                        <label for="actionDelayInput">fra</label>
+                        <input
+                            #actionDelayInput
+                            pInputText
+                            id="actionDelay"
+                            type="number"
+                            class="fixed-value-input"
+                            [(ngModel)]="actionDelay"
+                        />
+                        <div>sec.</div>
+                    </div>
+                    -->
+                    <div
+                        class="actionTimed-container"
+                        style="height: 5rem; margin-bottom: 2rem; overflow: hidden;"
+                    >
+                        <div style="margin-right: 1rem; width: 30%; flex: 0;">Ritardo</div>
+                        <slider-lines
+                            [middleStepsLevel]="4"
+                            [middleStepsCenter]="false"
+                            [steps]="[
+                                {value: 0, label: '0sec'},
+                                {value: 16, label: '16sec'},
+                                {value: 32, label: '32sec'},
+                                {value: 60, label: '1min'},
+                                {value: 120, label: '2min'},
+                                {value: 300, label: '5min'},
+                                {value: 600, label: '10min'},
+                                {value: 900, label: '15min'},
+                                {value: 1800, label: '30min'},
+                                {value: 3600, label: '1h'},
+                                {value: 9000, label: '2h 30min'}
+                            ]"
+                            [min]="0"
+                            [max]="(60 * 60 * 2) + (60 * 30)"
+                            (valueChange)="onSetDelay($event)"
+                            [currentLabel]="actionDelayLabel"
+                            [scale]="'LOGARITMIC'"
+                        ></slider-lines>
+                    </div>
+
+
+                    <div
+                        class="actionTimed-container"
+                        style="height: 5rem; margin-bottom: 2rem; overflow: hidden;"
+                    >
+                        <div style="margin-right: 1rem; width: 30%; flex: 0;">Durata</div>
+                        <progress-lines-blocks
+                            [n]="30"
+                            [colors]="['var(--color-evident-2)', 'var(--color-evident-1)']"
+                            [currentLabel]="actionDurationLabel"
+                            (valueChange)="onSetDuration($event)"
+                        ></progress-lines-blocks>
+                    </div>
+                </div>
+            }
+
+        }
+    }
+
+
+    <!-- impostazione valore -->
+    @switch (device().type.id) {
+        @case ('METERED_DIMMER')
+        @case ('DIMMER')
+        @case ('COLOR_DIMMER')
+        @case ('MOTORIZED_CANOPY')
+        @case ('MOTORIZED_DYNAMIC_CANOPY')
+        @case ('METERED_CURTAIN')
+        {
+            <div class="comand-slider-container" style="margin-top: 2rem;">
+                <p-slider
+                    [(ngModel)]="device().status[ device().channel.indexOf('brightness') ]"
+                    [step]="1"
+                    [min]="0"
+                    [max]="100"
+                    (ngModelChange)="onSlideValue()"
+                    (onSlideEnd)="onSlideValueEnd($event)"
+                    orientation="vertical"
+                    class="comand-slider"
+                    style=""
+                />
+                <div class="action-set-value">
+                    {{ device().status[ device().channel.indexOf('brightness') ] }} %
+                </div>
+            </div>
+        }
+    }
+
+
+    @switch ( device().type.id ) {
+        @case ('METERED_RELAY_CURTAIN')
+        @case ('CURTAIN')
+        @case ('RELAY_CURTAIN')
+        @case ('METERED_CURTAIN')
+        {
+            <div class="double-comand-container">
+                @if( !!isDeviceActionInWaiting() ) {
+                    <svg class="svg-icon inside-device-list-status" style="position: static; top: 1.1rem; left: 3.8rem;">
+                        <use href="#orologio-1-1"></use>
+                    </svg>
+                }
+                @else {
+
+                    <!-- APRE -->
+                    <svg
+                        (click)="openCurtain(device(), $event)"
+                    >
+                        <use
+                            [attr.href]="'#icon-136'"
+                            [attr.xlink:href]="'#icon-136'"
+                        >
+                        </use>
+                    </svg>
+
+                    <!-- CHIUDE -->
+                    <svg
+                        style="transform: rotate(180deg); "
+                        (click)="closeCurtain(device(), $event)"
+                    >
+                        <use
+                            [attr.href]="'#icon-136'"
+                            [attr.xlink:href]="'#icon-136'"
+                        >
+                        </use>
+                    </svg>
+
+                }
+            </div>
+        }
+    }
+
+
+    <!-- dettagli dedicati (Vito, 13/11): clima, ingressi dell'i4 e tapparelle a relè -->
+    @switch ( device().type.id ) {
+        @case ('AIR_CONDITIONER')
+        @case ('SENSING_AIR_CONDITIONER')
+        {
+            <climate-detail-component [device]="device()" />
+        }
+        @case ('THERMOSTAT')
+        {
+            <thermostat-detail-component [device]="device()" />
+        }
+        @case ('ROBOT_VACUUM')
+        {
+            <robot-vacuum-detail-component [device]="device()" />
+        }
+        @case ('BINARY_STATE_SENSOR')
+        {
+            <binary-sensor-detail-component [device]="device()" />
+        }
+        @case ('METERED_RELAY_CURTAIN')
+        @case ('RELAY_CURTAIN')
+        {
+<!--            <curtain-detail-component [device]="device()" [history]="historicData()" />-->
+        }
+    }
+
+
+    <h4>Stanza</h4>
+    @if( !!roomWaiting() ) {
+        waiting
+    }
+    @else {
+        <div
+            class="room-block"
+        >
+            <img
+                [src]="!!room ? (room.picture || '') : ''"
+                [style]="{ opacity: 1 }"
+            >
+            <div class="room-block-info">
+                <label>{{ !!room ? (room.name || 'Nessuna Stanza') : 'Nessuna Stanza' }}</label>
+                <label>{{ room?.devices?.length || '0' }} dispositivi</label>
+            </div>
+        </div>
+    }
+
+
+
+    <h4>Gruppi</h4>
+    @if( !!groupWaiting() ) {
+        waiting
+    }
+    @else {
+        @for (group of groups; track group.id) {
+            <div class="device-row group-row">
+                <svg class="device-row-svg">
+                    <use
+                        [attr.href]="'#icon-541'"
+                        [attr.xlink:href]="'#icon-541'">
+                    </use>
+                </svg>
+                <div
+                    class="device-row-info"
+                >
+                    <div>
+                        <strong>{{ group.name }}</strong>
+                    </div>
+                    <div class="device-row-data">
+                        <div class="device-mac description">{{ group.description }}</div>
+                    </div>
+                </div>
+
+            </div>
+        }
+    }
+
+
+    <h4>Timers</h4>
+    @if( !!timersWaiting() ) {
+        waiting
+    }
+    @else {
+        @for (timer of timers; track timer.id) {
+            <div class="device mobile">
+
+                <div
+                    class="timer-block"
+                >
+                    <div class="timer-block-section first">
+                        <div class="timer-name">{{ timer.name }}</div>
+                        <div class="sub-row">
+                            <div>{{ timer.start }} - {{ timer.end }}</div>
+                            <div class="week-days-container">
+                                <div class="week-days {{ !!timer.weekDays[0] ? 'active' : '' }}">L</div>
+                                <div class="week-days {{ !!timer.weekDays[1] ? 'active' : '' }}">M</div>
+                                <div class="week-days {{ !!timer.weekDays[2] ? 'active' : '' }}">M</div>
+                                <div class="week-days {{ !!timer.weekDays[3] ? 'active' : '' }}">G</div>
+                                <div class="week-days {{ !!timer.weekDays[4] ? 'active' : '' }}">V</div>
+                                <div class="week-days {{ !!timer.weekDays[5] ? 'active' : '' }}">S</div>
+                                <div class="week-days {{ !!timer.weekDays[6] ? 'active' : '' }}">D</div>
+                            </div>
+                            <div class="has-holidays {{ !!timer.isHolidays ? 'active': '' }}">{{ itemEmojIcon('party_popper') }}</div>
+                        </div>
+                    </div>
+
+
+                    <div class="timer-block-section" style="margin-right: 0rem; margin-left: 1.5rem;">
+                        <svg viewBox="0 0 100 100">
+                            <circle
+                                [attr.r]="circle.r"
+                                [attr.cx]="circle.x"
+                                [attr.cy]="circle.y"
+                                fill="none"
+                                stroke="var(--color-background-1)"
+                                [attr.stroke-width]=" circle.width "
+                            ></circle>
+                            @for(arc of timer.arcs; track $index) {
+                                <path
+                                    [attr.d]="arc"
+                                    fill="none"
+                                    stroke="var(--color-ambient-2)"
+                                    [attr.stroke-width]=" circle.width "
+
+                                ></path>
+                            }
+                        </svg>
+                    </div>
+                    <div class="running {{ ( !!timer.isRunning ) ? 'active heartbeat-flash' : '' }}"></div>
+                </div>
+            </div>
+
+
+        }
+
+
+        <!-- versione non-mobile -->
+        <div class="device tablet desktop timer-block-container">
+            @for (timer of timers; track timer.id) {
+                <div
+                    class="timer-card"
+                >
+                    <div>
+                        <div class="running {{ ( !!timer.isRunning ) ? 'active heartbeat-flash' : '' }}"></div>
+                        <div class="timer-name">{{ timer.name }}</div>
+                    </div>
+                    <div style="flex: 5;">
+                        <svg viewBox="0 0 100 100">
+                            <circle
+                                [attr.r]="circle.r"
+                                [attr.cx]="circle.x"
+                                [attr.cy]="circle.y"
+                                fill="none"
+                                stroke="var(--color-background-1)"
+                                [attr.stroke-width]=" circle.width "
+                            ></circle>
+                            @for(arc of timer.arcs; track $index) {
+                                <path
+                                    [attr.d]="arc"
+                                    fill="none"
+                                    stroke="var(--color-ambient-2)"
+                                    [attr.stroke-width]=" circle.width "
+
+                                ></path>
+                            }
+                        </svg>
+                    </div>
+                    <div style="width: 100%; margin-top: 1rem;">
+                        <div class="week-days {{ !!timer.weekDays[0] ? 'active' : '' }}">L</div>
+                        <div class="week-days {{ !!timer.weekDays[1] ? 'active' : '' }}">M</div>
+                        <div class="week-days {{ !!timer.weekDays[2] ? 'active' : '' }}">M</div>
+                        <div class="week-days {{ !!timer.weekDays[3] ? 'active' : '' }}">G</div>
+                        <div class="week-days {{ !!timer.weekDays[4] ? 'active' : '' }}">V</div>
+                        <div class="week-days {{ !!timer.weekDays[5] ? 'active' : '' }}">S</div>
+                        <div class="week-days {{ !!timer.weekDays[6] ? 'active' : '' }}">D</div>
+                        <div class="has-holidays {{ !!timer.isHolidays ? 'active': '' }}">{{ itemEmojIcon('party_popper') }}</div>
+                    </div>
+                </div>
+
+            }
+        </div>
+
+
+    }
+
+
+
+    <h4>Scenario</h4>
+    @if( !!scenariosWaiting() ) {
+        wait
+    }
+    @else {
+        @for (scenario of scenarios; track scenario.id) {
+
+            <div
+                class="scenario-block"
+            >
+                <div class="scenario-block-section first">
+                    <div class="scenario-name">{{ scenario.name }}</div>
+                    <div class="scenario-description">{{ scenario.description }}</div>
+                </div>
+
+                <div
+                    style="display: flex; flex-direction: row;"
+                >
+                    <div class="running {{ ( !!scenario.running ) ? 'active heartbeat-flash' : '' }}"></div>
+                </div>
+
+            </div>
+        }
+    }
+
+
+
+
+
+    <div>
+
+
+
+        @for( chart of measureCharts(); track chart.channelKey ) {
+
+            @if(
+                chart.channelKey !== 'energy'
+                && chart.channelKey !== 'energy_0'
+                && chart.channelKey !== 'energy_1'
+                && chart.channelKey !== 'voltage'
+            ) {
+
+                <div
+                    style="
+                        display: flex;
+                        flex-direction: row;
+                        justify-content: space-between;
+                        padding: 1rem;
+                        margin-top: 5rem;
+                    "
+                >
+                    <strong>{{ channelNameMap( chart.channelKey ) }}</strong>
+                    <div>
+                        <p-select
+                            [options]="chartRanges"
+                            [ngModel]="chartRange()[ chart.channelKey ]"
+                            optionLabel="label"
+                            optionValue="value"
+                            placeholder="ultime misure"
+                            appendTo="body"
+                            (onChange)="computeStoricData( chart.channelKey, $event.value )"
+                        ></p-select>
+                    </div>
+                </div>
+
+                @switch ( chart.channelKey ) {
+                    @case('temperature') {
+                        <gauge
+                            [minimum]="minimo[chart.channelKey]"
+                            [maximum]="massimo[chart.channelKey]"
+                            [average]="media[chart.channelKey]"
+                            [angolo]="angolo[chart.channelKey]"
+                            [value]="device().status[ device().channel.indexOf(chart.channelKey) ] +' '+ chart.measureUnit"
+                            [hasColorMagnitude]="true"
+                            [colori]="['#0af', '#3fb', '#ff0', '#f50']"
+                        ></gauge>
+                    }
+                    @case('humidity') {
+                        <gauge
+                            [minimum]="minimo[chart.channelKey]"
+                            [maximum]="massimo[chart.channelKey]"
+                            [average]="media[chart.channelKey]"
+                            [angolo]="angolo[chart.channelKey]"
+                            [value]="device().status[ device().channel.indexOf(chart.channelKey) ] +' '+ chart.measureUnit"
+                            [hasColorMagnitude]="true"
+                            [colori]="['#00d8ff', '#008cff', '#0050ff', '#00f']"
+                        ></gauge>
+                    }
+                    @case('')
+                    @case('')
+                    @case('')
+                    {
+                        <data-trend-chart
+                            [data]="chart.values"
+                            [ths]="chart.ths"
+                            [activeColor]="chart.activeColor"
+                            [placeholderColor]="chart.placeholderColor"
+                            [wideRay]="chart.wideRay"
+                            [previousActiveColor]="chart.previousActiveColor"
+                            [previousPaceholderColor]="chart.previousPaceholderColor"
+                            [previousRay]="chart.previousRay"
+                            [previousWideRay]="chart.previousWideRay"
+                            [minFont]="chart.minFont"
+                            [mainFont]="chart.mainFont"
+                            [measureUnit]="chart.measureUnit"
+                            [avgFont]="chart.avgFont"
+                            [avgColor]="chart.avgColor"
+                            [width]="historicChartOptions.width"
+                            [height]="historicChartOptions.height"
+                        />
+                    }
+                    @case('voltage')
+                    @case('energy')
+                    @case('energy_0')
+                    @case('energy_1')
+                    {}
+                    @case('pv_power')
+                    @case('Potenza Prodotta')
+                    {
+                        <gauge-metered
+                            [minimum]="minimo[chart.channelKey]"
+                            [maximum]="massimo[chart.channelKey]"
+                            [average]="media[chart.channelKey]"
+                            [angolo]="angolo[chart.channelKey]"
+                            [value]="device().status[ device().channel.indexOf(chart.channelKey) ] +' '+ chart.measureUnit"
+                            [hasColorMagnitude]="true"
+                            [colori]="['#f00', '#ff0', '#0f0']"
+                        ></gauge-metered>
+                    }
+                    @default() {
+
+                        <gauge-metered
+                            [minimum]="minimo[chart.channelKey]"
+                            [maximum]="massimo[chart.channelKey]"
+                            [average]="media[chart.channelKey]"
+                            [angolo]="angolo[chart.channelKey]"
+                            [value]="device().status[ device().channel.indexOf(chart.channelKey) ] +' '+ chart.measureUnit"
+                            [hasColorMagnitude]="
+                                (chart.channelKey === 'power')
+                                || (chart.channelKey === 'power_0')
+                                || (chart.channelKey === 'grid_power')
+                                || (chart.channelKey === 'pv_power')
+                            "
+                        ></gauge-metered>
+
+
+                    }
+                }
+
+                <progressive-average-chart-component
+                    [data]="chart.values"
+                    [ths]="
+                        (chart.channelKey === 'humidity')
+                            ? 60
+                            : chart.ths
+                    "
+                    [thsColor]="chart.thsColor"
+                    [thsGradient]="(chart.channelKey === 'humidity')"
+                    [color]="historicChartOptions.color"
+                    [width]="historicChartOptions.trendWidth"
+                    [height]="historicChartOptions.trendHeight"
+                    [averageAreaColor]="chart.averageAreaColor"
+                />
+            }
+
+
+        }
+
+    </div>
+
+
+
+    <p-accordion [value]="">
+
+        <p-accordion-panel [value]="'tech'">
+            <p-accordion-header>
+                Dettagli tecnici
+            </p-accordion-header>
+            <p-accordion-content>
+                @for( data of flattenToKeyValue( device() ); track $index) {
+                    @for( field of data | keyvalue; track field.key ) {
+                        <div class="device-data-row">
+                            <div class="device-data-row-field">{{ field.key }}</div>
+                            <div class="device-data-row-value">{{ field.value }}</div>
+                        </div>
+                    }
+                }
+            </p-accordion-content>
+        </p-accordion-panel>
+
+        <p-accordion-panel [value]="'storico'">
+            <p-accordion-header>
+                Storico
+            </p-accordion-header>
+            <p-accordion-content>
+
+                @if(!!searchingData()) {
+                    <svg
+                        class="svg-icon"
+                        style="
+                            width: 10rem;
+                            height: 10rem;
+                            margin: 0rem auto;
+                            display: block;
+                            position: relative;
+                            top: 1rem;"
+                    >
+                        <use href="#orologio-1-1"></use>
+                    </svg>
+                }
+                @else {
+                    <div class="device-data-comand-row">
+                        <div class="">
+                            <div class="">da</div>
+                            <div class="">
+                                <p-datepicker
+                                    [(ngModel)]="search.from"
+                                    (ngModelChange)="searchStoricalData()"
+                                    dateFormat="dd/mm"
+                                    placeholder="dd/mm"
+                                    pInputMask="99/99"
+                                    [showIcon]="true"
+                                    inputId="icondisplay"
+                                    [showOnFocus]="true"
+                                    [iconDisplay]="'input'"
+                                    class="fixed-value-input input-like"
+                                />
+                            </div>
+                        </div>
+                        <div class="">
+                            <div class="">a</div>
+                            <div class="">
+                                <p-datepicker
+                                    [(ngModel)]="search.to"
+                                    (ngModelChange)="searchStoricalData()"
+                                    dateFormat="dd/mm"
+                                    placeholder="dd/mm"
+                                    pInputMask="99/99"
+                                    [showIcon]="true"
+                                    inputId="icondisplay"
+                                    [showOnFocus]="true"
+                                    [iconDisplay]="'input'"
+                                    class="fixed-value-input input-like"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="device-data-comand-row">
+                        <div class="">
+                            <div class="">righe</div>
+                            <div class="">
+                                <input
+                                    pInputText
+                                    id="name"
+                                    aria-describedby="name-help"
+                                    placeholder="100"
+                                    class="fixed-value-input"
+                                    type="number"
+                                    [(ngModel)]="search.pagesize"
+                                    (ngModelChange)="searchStoricalData()"
+                                />
+                            </div>
+                        </div>
+                        <div class="">
+                            <div class="">pagina</div>
+                            <div class="">
+                                <input
+                                    pInputText
+                                    id="name"
+                                    aria-describedby="name-help"
+                                    placeholder="1"
+                                    class="fixed-value-input"
+                                    type="number"
+                                    [(ngModel)]="search.pagenumber"
+                                    (ngModelChange)="searchStoricalData()"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                    @for( data of historicData(); track data.id ) {
+
+                        <div class="device-data-row">
+                            <div class="device-data-row-field">{{ data.timestamp | date: 'd MMM HH:mm' }}</div>
+                            <div class="device-data-row-field">
+                                @if ( !!data.timer ) {
+                                    <svg
+                                        style="display: flex; margin: 0rem auto;"
+                                        [style.--color-ambient-2]="'#d58'"
+                                    >
+                                        <use [attr.href]="'#timer_icon_1'" >
+                                        </use>
+                                    </svg>
+                                }
+                                @else if ( !!data.scenario ) {
+                                    <svg
+                                        style="display: flex; margin: 0rem auto;"
+                                        [style.--color-ambient-2]="'#a2f'"
+                                    >
+                                        <use [attr.href]="'#icon-540'" >
+                                        </use>
+                                    </svg>
+                                }
+                                @else {
+                                    @switch ( data.origin ) {
+                                        @case('switch') {
+                                            <!-- #0f8 -->
+                                            <svg
+                                                style="display: flex; margin: 0rem auto;"
+                                                [style.--color-ambient-2]="!!this.darkModeService.isDarkMode() ? '#0ca' : '#0b8'"
+                                            >
+                                                <use [attr.href]="'#icon-546'" >
+                                                </use>
+                                            </svg>
+                                        }
+                                        @case('HTTP_in') {
+                                            <svg
+                                                style="display: flex; margin: 0rem auto;"
+                                                [style.--color-ambient-2]="'#18f'"
+                                            >
+                                                <use [attr.href]="'#icon-209'" >
+                                                </use>
+                                            </svg>
+                                        }
+                                        @default() {
+                                            {{ data.origin }}
+                                        }
+                                    }
+                                }
+                            </div>
+                            <div class="device-data-row-field" style="text-align: right; padding-right: 0.5rem;">
+                                <!-- con più canali (tapparella, clima, ingressi dell'i4) la riga dice quale -->
+                                @if( data.channel_key !== 'output' ) {
+                                    <span class="historic-channel">{{ data.channel_key }}</span>
+                                }
+                                {{ (!!data.action) ? data.action.split(':')[1] : data.value }}
+                            </div>
+                        </div>
+                    }
+                }
+
+
+            </p-accordion-content>
+        </p-accordion-panel>
+
+        <!--
+        <p-accordion-panel [value]="'log'">
+            <p-accordion-header>
+                Logs
+            </p-accordion-header>
+            <p-accordion-content>
+                <div class="device-data-row">
+                    <div class="device-data-row-field">riga</div>
+                    <div class="device-data-row-field">riga di log</div>
+                </div>
+            </p-accordion-content>
+        </p-accordion-panel>
+        -->
+
+    </p-accordion>
+
+
+
+
+
+    <!--
+    {
+      "id": 4,
+      "family": "shelly",
+      "hardware": {
+        "id": "shelly1pmminig4-e4b063774e2c",
+        "name": "Shelly Mini 1PM Gen4",
+        "gen": "4",
+        "config": {
+          "Humidity": {},
+          "MQTT": {
+            "enable": true,
+            "server": "192.168.1.34:1883",
+            "client_id": "shelly1pmminig4-e4b063774e2c",
+            "user": "liparios-shelly",
+            "ssl_ca": null,
+            "topic_prefix": "liparios/devices/actuator/light/shelly1pmminig4-e4b063774e2c",
+            "rpc_ntf": true,
+            "status_ntf": true,
+            "use_client_cert": false,
+            "enable_rpc": false,
+            "enable_control": false
+          },
+          "Input": {
+            "id": 0,
+            "name": null,
+            "type": "switch",
+            "enable": true,
+            "invert": false,
+            "factory_reset": true
+          },
+          "Shelly": {
+            "ble": {
+              "enable": true,
+              "rpc": {
+                "enable": true
+              }
+            },
+            "bthome": {},
+            "cloud": {
+              "enable": true,
+              "server": "shelly-172-eu.shelly.cloud:6022/jrpc"
+            },
+            "input:0": {
+              "id": 0,
+              "name": null,
+              "type": "switch",
+              "enable": true,
+              "invert": false,
+              "factory_reset": true
+            },
+            "knx": {
+              "enable": false,
+              "ia": "15.15.255",
+              "routing": {
+                "addr": "224.0.23.12:3671"
+              }
+            },
+            "matter": {
+              "enable": true
+            },
+            "mqtt": {
+              "enable": true,
+              "server": "192.168.1.34:1883",
+              "client_id": "shelly1pmminig4-e4b063774e2c",
+              "user": "liparios-shelly",
+              "ssl_ca": null,
+              "topic_prefix": "liparios/devices/actuator/light/shelly1pmminig4-e4b063774e2c",
+              "rpc_ntf": true,
+              "status_ntf": true,
+              "use_client_cert": false,
+              "enable_rpc": false,
+              "enable_control": false
+            },
+            "switch:0": {
+              "id": 0,
+              "name": null,
+              "in_mode": "follow",
+              "in_locked": false,
+              "initial_state": "match_input",
+              "auto_on": false,
+              "auto_on_delay": 60,
+              "auto_off": false,
+              "auto_off_delay": 60,
+              "power_limit": 2240,
+              "voltage_limit": 280,
+              "autorecover_voltage_errors": false,
+              "current_limit": 8,
+              "reverse": false
+            },
+            "sys": {
+              "device": {
+                "name": null,
+                "mac": "E4B063774E2C",
+                "fw_id": "20250214-121727/1.5.99-g4prod1-gc32c24b",
+                "discoverable": true,
+                "eco_mode": false
+              },
+              "location": {
+                "tz": "Europe/Rome",
+                "lat": 0.0,
+                "lon": 0.0
+              },
+              "debug": {
+                "level": 2,
+                "file_level": null,
+                "mqtt": {
+                  "enable": false
+                },
+                "websocket": {
+                  "enable": false
+                },
+                "udp": {
+                  "addr": null
+                }
+              },
+              "ui_data": {},
+              "rpc_udp": {
+                "dst_addr": null,
+                "listen_port": null
+              },
+              "sntp": {
+                "server": "time.cloudflare.com"
+              },
+              "cfg_rev": 17
+            },
+            "wifi": {
+              "ap": {
+                "ssid": "Shelly1PMMiniG4-E4B063774E2C",
+                "is_open": true,
+                "enable": true,
+                "range_extender": {
+                  "enable": false
+                }
+              },
+              "sta": {
+                "ssid": "rete-di-casa",
+                "is_open": false,
+                "enable": true,
+                "ipv4mode": "dhcp",
+                "ip": null,
+                "netmask": null,
+                "gw": null,
+                "nameserver": null
+              },
+              "sta1": {
+                "ssid": null,
+                "is_open": true,
+                "enable": false,
+                "ipv4mode": "dhcp",
+                "ip": null,
+                "netmask": null,
+                "gw": null,
+                "nameserver": null
+              },
+              "roam": {
+                "rssi_thr": -80,
+                "interval": 60
+              }
+            },
+            "ws": {
+              "enable": false,
+              "server": null,
+              "ssl_ca": "ca.pem"
+            }
+          },
+          "Switch": {
+            "id": 0,
+            "name": null,
+            "in_mode": "follow",
+            "in_locked": false,
+            "initial_state": "match_input",
+            "auto_on": false,
+            "auto_on_delay": 60,
+            "auto_off": false,
+            "auto_off_delay": 60,
+            "power_limit": 2240,
+            "voltage_limit": 280,
+            "autorecover_voltage_errors": false,
+            "current_limit": 8,
+            "reverse": false
+          },
+          "Sys": {
+            "device": {
+              "name": null,
+              "mac": "E4B063774E2C",
+              "fw_id": "20250214-121727/1.5.99-g4prod1-gc32c24b",
+              "discoverable": true,
+              "eco_mode": false
+            },
+            "location": {
+              "tz": "Europe/Rome",
+              "lat": 0.0,
+              "lon": 0.0
+            },
+            "debug": {
+              "level": 2,
+              "file_level": null,
+              "mqtt": {
+                "enable": false
+              },
+              "websocket": {
+                "enable": false
+              },
+              "udp": {
+                "addr": null
+              }
+            },
+            "ui_data": {},
+            "rpc_udp": {
+              "dst_addr": null,
+              "listen_port": null
+            },
+            "sntp": {
+              "server": "time.cloudflare.com"
+            },
+            "cfg_rev": 17
+          },
+          "Cloud": {
+            "enable": true,
+            "server": "shelly-172-eu.shelly.cloud:6022/jrpc"
+          },
+          "WiFi": {
+            "ap": {
+              "ssid": "Shelly1PMMiniG4-E4B063774E2C",
+              "is_open": true,
+              "enable": true,
+              "range_extender": {
+                "enable": false
+              }
+            },
+            "sta": {
+              "ssid": "rete-di-casa",
+              "is_open": false,
+              "enable": true,
+              "ipv4mode": "dhcp",
+              "ip": null,
+              "netmask": null,
+              "gw": null,
+              "nameserver": null
+            },
+            "sta1": {
+              "ssid": null,
+              "is_open": true,
+              "enable": false,
+              "ipv4mode": "dhcp",
+              "ip": null,
+              "netmask": null,
+              "gw": null,
+              "nameserver": null
+            },
+            "roam": {
+              "rssi_thr": -80,
+              "interval": 60
+            }
+          },
+          "BLE": {
+            "enable": true,
+            "rpc": {
+              "enable": true
+            }
+          },
+          "Matter": {
+            "enable": true
+          },
+          "Temperature": {},
+          "Light": {},
+          "RGB": {},
+          "Cover": {},
+          "Presence": {},
+          "Illuminance": {}
+        },
+        "status": {
+          "Humidity": {},
+          "MQTT": {
+            "connected": true
+          },
+          "Input": {
+            "id": 0,
+            "state": false
+          },
+          "Shelly": {
+            "ble": {},
+            "bthome": {},
+            "cloud": {
+              "connected": true
+            },
+            "input:0": {
+              "id": 0,
+              "state": false
+            },
+            "knx": {},
+            "matter": {
+              "num_fabrics": 0,
+              "commissionable": false
+            },
+            "mqtt": {
+              "connected": true
+            },
+            "switch:0": {
+              "id": 0,
+              "source": "switch",
+              "output": false,
+              "apower": 0,
+              "voltage": 238.6,
+              "freq": 50.2,
+              "current": 0,
+              "aenergy": {
+                "total": 6067.486,
+                "by_minute": [
+                  0,
+                  0,
+                  0
+                ],
+                "minute_ts": 1794090240
+              },
+              "ret_aenergy": {
+                "total": 0,
+                "by_minute": [
+                  0,
+                  0,
+                  0
+                ],
+                "minute_ts": 1794090240
+              },
+              "temperature": {
+                "tC": 67.9,
+                "tF": 154.3
+              }
+            },
+            "sys": {
+              "mac": "E4B063774E2C",
+              "restart_required": false,
+              "time": "23:24",
+              "unixtime": 1794090287,
+              "last_sync_ts": 1794089817,
+              "uptime": 514744,
+              "ram_size": 358880,
+              "ram_free": 110308,
+              "ram_min_free": 93720,
+              "fs_size": 917504,
+              "fs_free": 471040,
+              "cfg_rev": 17,
+              "kvs_rev": 0,
+              "schedule_rev": 0,
+              "webhook_rev": 0,
+              "btrelay_rev": 0,
+              "available_updates": {
+                "stable": {
+                  "version": "2.1.1"
+                }
+              },
+              "alt": {
+                "Mini1PMG4ZB": {
+                  "name": "Shelly Mini 1 PM Gen4",
+                  "desc": "Shelly Mini 1 PM Gen4 with Zigbee",
+                  "stable": {
+                    "version": "2.1.1",
+                    "build_id": "20261026-151139/2.1.1-g07e9ad2"
+                  }
+                }
+              },
+              "reset_reason": 1,
+              "utc_offset": 3600
+            },
+            "wifi": {
+              "sta_ip": "192.168.1.27",
+              "status": "got ip",
+              "ssid": "rete-di-casa",
+              "rssi": -55
+            },
+            "ws": {
+              "connected": false
+            }
+          },
+          "Switch": {
+            "id": 0,
+            "source": "switch",
+            "output": true,
+            "apower": 13.6,
+            "voltage": 237.6,
+            "freq": 50.2,
+            "current": 0.098,
+            "aenergy": {
+              "total": 6106.14,
+              "by_minute": [
+                205.607,
+                205.607,
+                411.215
+              ],
+              "minute_ts": 1794154260
+            },
+            "ret_aenergy": {
+              "total": 0,
+              "by_minute": [
+                0,
+                0,
+                0
+              ],
+              "minute_ts": 1794154260
+            },
+            "temperature": {
+              "tC": 75.6,
+              "tF": 168.1
+            }
+          },
+          "Sys": {
+            "mac": "E4B063774E2C",
+            "restart_required": false,
+            "time": "23:24",
+            "unixtime": 1794090287,
+            "last_sync_ts": 1794089817,
+            "uptime": 514744,
+            "ram_size": 358904,
+            "ram_free": 111260,
+            "ram_min_free": 93720,
+            "fs_size": 917504,
+            "fs_free": 471040,
+            "cfg_rev": 17,
+            "kvs_rev": 0,
+            "schedule_rev": 0,
+            "webhook_rev": 0,
+            "btrelay_rev": 0,
+            "available_updates": {
+              "stable": {
+                "version": "2.1.1"
+              }
+            },
+            "alt": {
+              "Mini1PMG4ZB": {
+                "name": "Shelly Mini 1 PM Gen4",
+                "desc": "Shelly Mini 1 PM Gen4 with Zigbee",
+                "stable": {
+                  "version": "2.1.1",
+                  "build_id": "20261026-151139/2.1.1-g07e9ad2"
+                }
+              }
+            },
+            "reset_reason": 1,
+            "utc_offset": 3600
+          },
+          "Cloud": {
+            "connected": true
+          },
+          "WiFi": {
+            "sta_ip": "192.168.1.27",
+            "status": "got ip",
+            "ssid": "rete-di-casa",
+            "rssi": -54
+          },
+          "BLE": {},
+          "Matter": {
+            "num_fabrics": 0,
+            "commissionable": false
+          },
+          "Temperature": {},
+          "Light": {},
+          "RGB": {},
+          "Cover": {},
+          "Presence": {},
+          "Illuminance": {}
+        }
+      },
+      "model": "S4SW-001P8EU",
+      "matter": {
+        "id": 4,
+        "mode": "BRIDGED",
+        "nodeID": "",
+        "fabricID": "",
+        "endpiontIDs": [],
+        "bridgeEndpiontIDs": [
+          7,
+          8,
+          9
+        ]
+      },
+      "name": "Lampada Tavolo",
+      "ip": "192.168.1.37",
+      "mac": "E4:B0:63:77:4E:2C",
+      "where": [],
+      "onMap": "",
+      "description": "",
+      "signalStatus": -54,
+      "cloud": "",
+      "firmware": "1.5.99-g4prod1",
+      "updateAvailability": {},
+      "productName": "Shelly Mini 1PM Gen4",
+      "hostName": "shelly1pmminig4-e4b063774e2c",
+      "availability": "OFFLINE",
+      "catalogItemId": "LAMP",
+      "type": {
+        "id": "METERED_SWITCH",
+        "name": "Interruttore ON/OFF con misura",
+        "description": "Comando ON/OFF e misura della potenza o energia"
+      },
+      "category": {
+        "id": "SENSOR_ACTUATOR",
+        "name": "Sensore e attuatore",
+        "description": "Produce misure e riceve comandi funzionali"
+      },
+      "svgIcon": "icon-325",
+      "emoj": "light_bulb",
+      "imgIcon": "",
+      "picture": "",
+      "channel": [
+        "output",
+        "power",
+        "energy"
+      ],
+      "status": [
+        true,
+        13.6,
+        6106.14
+      ],
+      "lastTime": [
+        1794154260002,
+        1794154260002,
+        1794154260002
+      ],
+      "battery": null,
+      "unit": [
+        "",
+        "W",
+        "Wh"
+      ],
+      "value": [
+        true,
+        13.6,
+        6106.14
+      ],
+      "minThreshold": [
+        null,
+        null,
+        null
+      ],
+      "maxThreshold": [
+        null,
+        null,
+        null
+      ]
+    }
+    -->
+
+
+
+
+    <!-- grafico canale -->
+
+    @switch (device().type.id) {
+        @case ('SWITCH')
+        @case ('METERED_SWITCH')
+        @case ('TEMPERATURE_HUMIDITY_SENSOR')
+        @case ('METERED_DIMMER')
+        @case ('POWER_METER')
+        @case ('METERED_RELAY_CURTAIN')
+        @case ('SENSING_AIR_CONDITIONER')
+        @case ('BINARY_STATE_SENSOR')
+        @case ('SOLAR_SYSTEM_MONITOR')
+        @case ('DIMMER')
+        @case ('COLOR_DIMMER')
+        @case ('CURTAIN')
+        @case ('RELAY_CURTAIN')
+        @case ('AIR_CONDITIONER')
+        @case ('TV')
+        @case ('MOTORIZED_CANOPY')
+        @case ('MOTORIZED_DYNAMIC_CANOPY')
+        @case ('DOOR')
+        @case ('GATE')
+        @case ('GAME_CONSOLE')
+        @case ('PRINTER')
+        @case ('HEADPHONES')
+        @case ('SPEAKER')
+        @case ('METERED_CURTAIN')
+        @case ('THERMOSTAT')
+        @case ('MOVEMENT_SENSOR_SWITCH')
+        @case ('LIGHT_SENSOR_SWITCH')
+        @case ('THREE_D_PRINTER')
+        @case ('SMART_WATCH')
+        @case ('CAR')
+        @case ('ELECTRIC_CAR')
+        @case ('ELECTRIC_BICYCLE')
+        @case ('ELECTRIC_SCOOTER')
+        @case ('MOTORCYCLE')
+        @case ('LIGHT_SENSOR')
+        @case ('MOVEMENT_SENSOR')
+        @case ('WATER_LEVEL_SENSOR')
+        @case ('FIRE_SENSOR')
+        @case ('ENERGY_METER')
+        @case ('GPS_TAG')
+        {}
+    }
+
+    <!-- storico log -->
+
+    @switch (device().type.id) {
+        @case ('SWITCH')
+        @case ('METERED_SWITCH')
+        @case ('TEMPERATURE_HUMIDITY_SENSOR')
+        @case ('METERED_DIMMER')
+        @case ('POWER_METER')
+        @case ('METERED_RELAY_CURTAIN')
+        @case ('SENSING_AIR_CONDITIONER')
+        @case ('BINARY_STATE_SENSOR')
+        @case ('SOLAR_SYSTEM_MONITOR')
+        @case ('DIMMER')
+        @case ('COLOR_DIMMER')
+        @case ('CURTAIN')
+        @case ('RELAY_CURTAIN')
+        @case ('AIR_CONDITIONER')
+        @case ('TV')
+        @case ('MOTORIZED_CANOPY')
+        @case ('MOTORIZED_DYNAMIC_CANOPY')
+        @case ('DOOR')
+        @case ('GATE')
+        @case ('GAME_CONSOLE')
+        @case ('PRINTER')
+        @case ('HEADPHONES')
+        @case ('SPEAKER')
+        @case ('METERED_CURTAIN')
+        @case ('THERMOSTAT')
+        @case ('MOVEMENT_SENSOR_SWITCH')
+        @case ('LIGHT_SENSOR_SWITCH')
+        @case ('THREE_D_PRINTER')
+        @case ('SMART_WATCH')
+        @case ('CAR')
+        @case ('ELECTRIC_CAR')
+        @case ('ELECTRIC_BICYCLE')
+        @case ('ELECTRIC_SCOOTER')
+        @case ('MOTORCYCLE')
+        @case ('LIGHT_SENSOR')
+        @case ('MOVEMENT_SENSOR')
+        @case ('WATER_LEVEL_SENSOR')
+        @case ('FIRE_SENSOR')
+        @case ('ENERGY_METER')
+        @case ('GPS_TAG')
+        {}
+    }
+
+
+
+
+
+
+    <!-- per debug e sviluppo  -->
+
+
+
+
+
+    <!--
+
+
+
+    @switch (device().type.id) {
+        @case ('SWITCH')
+        @case ('METERED_SWITCH')
+        @case ('TEMPERATURE_HUMIDITY_SENSOR')
+        @case ('METERED_DIMMER')
+        @case ('POWER_METER')
+        @case ('METERED_RELAY_CURTAIN')
+        @case ('SENSING_AIR_CONDITIONER')
+        @case ('BINARY_STATE_SENSOR')
+        @case ('SOLAR_SYSTEM_MONITOR')
+        @case ('DIMMER')
+        @case ('COLOR_DIMMER')
+        @case ('CURTAIN')
+        @case ('RELAY_CURTAIN')
+        @case ('AIR_CONDITIONER')
+        @case ('TV')
+        @case ('MOTORIZED_CANOPY')
+        @case ('MOTORIZED_DYNAMIC_CANOPY')
+        @case ('DOOR')
+        @case ('GATE')
+        @case ('GAME_CONSOLE')
+        @case ('PRINTER')
+        @case ('HEADPHONES')
+        @case ('SPEAKER')
+        @case ('METERED_CURTAIN')
+        @case ('THERMOSTAT')
+        @case ('MOVEMENT_SENSOR_SWITCH')
+        @case ('LIGHT_SENSOR_SWITCH')
+        @case ('THREE_D_PRINTER')
+        @case ('SMART_WATCH')
+        @case ('CAR')
+        @case ('ELECTRIC_CAR')
+        @case ('ELECTRIC_BICYCLE')
+        @case ('ELECTRIC_SCOOTER')
+        @case ('MOTORCYCLE')
+        @case ('LIGHT_SENSOR')
+        @case ('MOVEMENT_SENSOR')
+        @case ('WATER_LEVEL_SENSOR')
+        @case ('FIRE_SENSOR')
+        @case ('ENERGY_METER')
+        @case ('GPS_TAG')
+        {}
+    }
+
+
+
+    @switch (device().type.id) {
+        @case ('SWITCH')
+        @case ('METERED_SWITCH')
+        @case ('TEMPERATURE_HUMIDITY_SENSOR')
+        @case ('METERED_DIMMER')
+        @case ('POWER_METER')
+        @case ('METERED_RELAY_CURTAIN')
+        @case ('SENSING_AIR_CONDITIONER')
+        @case ('BINARY_STATE_SENSOR')
+        @case ('SOLAR_SYSTEM_MONITOR')
+        @case ('DIMMER')
+        @case ('COLOR_DIMMER')
+        @case ('CURTAIN')
+        @case ('RELAY_CURTAIN')
+        @case ('AIR_CONDITIONER')
+        @case ('TV')
+        @case ('MOTORIZED_CANOPY')
+        @case ('MOTORIZED_DYNAMIC_CANOPY')
+        @case ('DOOR')
+        @case ('GATE')
+        @case ('GAME_CONSOLE')
+        @case ('PRINTER')
+        @case ('HEADPHONES')
+        @case ('SPEAKER')
+        @case ('METERED_CURTAIN')
+        @case ('THERMOSTAT')
+        @case ('MOVEMENT_SENSOR_SWITCH')
+        @case ('LIGHT_SENSOR_SWITCH')
+        @case ('THREE_D_PRINTER')
+        @case ('SMART_WATCH')
+        @case ('CAR')
+        @case ('ELECTRIC_CAR')
+        @case ('ELECTRIC_BICYCLE')
+        @case ('ELECTRIC_SCOOTER')
+        @case ('MOTORCYCLE')
+        @case ('LIGHT_SENSOR')
+        @case ('MOVEMENT_SENSOR')
+        @case ('WATER_LEVEL_SENSOR')
+        @case ('FIRE_SENSOR')
+        @case ('ENERGY_METER')
+        @case ('GPS_TAG')
+        {}
+    }
+
+    -->
+}
+
+@else {
+    <i class="pi pi-spin pi-spinner" style="font-size: 2rem"></i>
+}
+

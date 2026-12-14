@@ -1,0 +1,104 @@
+@media
+only screen
+and (min-width: 1024px)
+{
+    .device.desktop,
+    .debug-device#desktop {
+        display: revert;
+    }
+
+
+    .field {
+        /*border: solid #00d 1px;*/
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        background: var(--color-background-2);
+        border-radius: 6px;
+        padding: 0.2rem;
+    }
+
+    .field > LABEL {
+        padding-left: 1rem;
+    }
+
+    .fixed-value-input {
+        background: var(--color-background-2) !important;
+        border-color: var(--color-background-2) !important;
+    }
+
+    .bottom-field {
+        width: 100%;
+    }
+
+    .signup-field {
+        margin-bottom: 2rem;
+    }
+
+    .signup-field > SMALL
+    {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        width: 80%;
+        max-width: 640px;
+        align-self: center;
+        justify-items: center;
+        justify-self: center;
+    }
+
+    .signup-field > A
+    {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-end;
+        width: 80%;
+        max-width: 640px;
+        align-self: center;
+        justify-items: center;
+        justify-self: center;
+    }
+
+
+    /* classi non presenti in app.html: regole mai applicate */
+    /*.app-body { display: flex; flex-direction: row; }*/
+
+    /*.app-sidebar {*/
+    /*    flex: 0 0 var(--sidebar-width);*/
+    /*    position: sticky;*/
+    /*    top: 0;*/
+    /*    align-self: flex-start;*/
+    /*    height: calc(100vh - var(--header-height));*/
+    /*    overflow-y: auto;*/
+    /*}*/
+
+    .app-content {
+        /* flex e min-width ora in app.css, validi anche su mobile */
+        /*flex: 1 1 auto;*/
+        /*min-width: 0;*/
+        max-height: calc(100vh - var(--header-height) - 0rem);
+        /* solo scorrimento verticale: in orizzontale si taglia, come fa BODY su mobile */
+        overflow-x: hidden;
+        overflow-y: auto;
+        /*overflow: auto;*/
+    }
+
+
+    .layout {
+        flex-direction: row;
+    }
+
+    #header-profile-image,
+    #header-profile-image-placeholder
+    {
+        height: calc(var(--header-height) - 1rem) !important;
+    }
+
+
+    /* stile comune a tutte le pagine */
+    .app-content > router-outlet + * {
+    }
+
+
+
+}

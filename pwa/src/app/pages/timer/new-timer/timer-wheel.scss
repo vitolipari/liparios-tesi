@@ -1,0 +1,72 @@
+svg {
+    touch-action: none; // IMPORTANTISSIMO per iPhone
+    user-select: none;
+}
+
+#timeText {
+    font-size: 2.25em;
+    color: var(--color-text-1);
+    font-family: var(--page-font);
+}
+
+
+.debug-table-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+}
+
+.debug-table-field {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+}
+
+.debug-table-value {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+}
+
+:host {
+    -webkit-touch-callout: none; /* Disabilita menu su iOS */
+    -webkit-user-select: none; /* Disabilita selezione testo */
+    user-select: none;
+}
+
+
+.button-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+
+.button-row > DIV {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: row;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+}
+
+.activate-button {
+    border: solid 0.5px var(--color-background-2);
+    padding: 0rem 1.2rem;
+    border-radius: 100rem;
+    cursor: pointer;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+}
+
+.activate-button.in-activation {
+    background: #0aff97;
+}
+
+
+

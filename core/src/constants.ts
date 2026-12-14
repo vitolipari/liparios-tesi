@@ -1,0 +1,48 @@
+export const STATUS_FAIL: string                        = "fail";
+export const STATUS_FAILED: string                      = "fail";
+export const STATUS_SUCCESS: string                     = "success";
+export const STATUS_OK: string                          = "ok";
+export const DEBUG: boolean                             = true;
+export const HELPER: boolean                            = true;
+export const EMAIL_REGEX: RegExp                        = /^([0-9a-zA-Z]+[0-9a-z\.\-_]*)(@){1}([0-9a-z]+[a-z0-9\.\-_]+[a-z0-9]+[\.]{1}[a-z]{2,5})$/;
+export const USERNAME_REGEX: RegExp                     = /([a-zA-Z]+[a-zA-Z0-9\-_\!\.@\$%àèéìòù]*)/;
+export const USERNAME_MIN_LEN: number                   = 3;
+export const PHONE_REGEX: RegExp						= /^(\+){0,1}([0-9]+)(:)*([\s\.\-0-9])+$/;
+export const IT_PHONE_REGEX: RegExp                     = /^([0-9\+]{1})([0-9\s]{6,})$/;
+export const PASSWORD_REGEX: RegExp                     = /[0-9]+[a-z]+[A-Z]+/;
+export const PWD_MIN_LEN: number                        = 6;
+export const URL_REGEX: RegExp                          = /^([THPWShtpws])+(:\/\/){1}([a-zA-Z0-9\-\+_])+([a-zA-Z0-9\-\+_\/\.])+(:){0,1}([0-9])*([a-zA-Z0-9\-\+_\/\.])+$/;
+export const IPv4_REGEX: RegExp                         = /^([THPWShtpws]){2,5}(:\/\/){1}([0-9]{1,3})\.([0-9]{1,3})\.([0-9]{1,3})\.([0-9]{1,3})(:[0-9]+)*$/;
+export const UPPERCASE_AT_LEAST_ONE: RegExp				= /[A-Z]/;
+export const LOWERCASE_AT_LEAST_ONE: RegExp				= /[a-z]/;
+export const NUMBER_AT_LEAST_ONE: RegExp				= /[0-9]/;
+export const SPECIAL_CHARACTER_AT_LEAST_ONE: RegExp		= /[\!@#\*\$\%\^\&\(\)\{\}\[\]\:\;\<\>,\.\?\/\~_\+\-\=\|\\]/;
+export const SPACE_CHARACTER_AT_LEAST_ONE: RegExp		= /[\s]+/;
+export const DATE_FORMAT_IT_REGEX: RegExp               = /^([0-9]{1,2})\/([0-9]{1,2})\/([0-9]{4})$/;
+export const DATE_FORMAT_IT: string                     = "DD/MM/YYYY";
+export const DATETIME_FORMAT_IT: string                 = "D/MM/YYYY HH:mm:ss";
+export const SERVICE_DATE_FORMAT_IT: string             = "YYYY-MM-DD";
+export const CALENDAR_DATE_FORMAT_IT: string            = "dd/MM/yyyy";
+export const CALENDAR_MOMENT_DATE_FORMAT_IT: string     = "DD-MM-YYYY";
+export const CALENDAR_MOMENT_DATE_PROGRESSIVE_FORMAT: string     = "DD-MM-YYYY";
+export const CALENDAR_MOMENT_DATE_TIME_PROGRESSIVE_FORMAT: string     = 'YYYYMMDDHHmm';
+export const CALENDAR_MOMENT_DATE_NO_YEAR_IT: string     = "DD/MM";
+export const CALENDAR_MOMENT_DATE_TIME_PROGRESSIVE_NO_YEAR_FORMAT: string     = 'MMDD';
+export const CALENDAR_MOMENT_DATE_FORMAT_YEARS: string  = "YYYY-MM-DD";
+export const DATE_TIME_PROGRESSIVE_TIMESTAMP: string    = 'YYYYMMDDHHmmssSSS';
+export const DATE_TIME_PROGRESSIVE_BY_SECONDS_TIMESTAMP: string = 'YYYYMMDDHHmmss';
+export const MOMENT_JS_DATE_FORMAT_WORDS_IT: string     = "LL";
+export const FLOAT_NUMBER_REGEX: RegExp                 = /^[-+]?[0-9]*\.?[0-9]*$/;
+export const MAX_UPLOADING_FILE_SIZE: number            = 25000000;
+export const MOMENT_JS_INVALID_DATE_MSG: string         = "Invalid date";
+export const START_MODERN_ISO_TIME: string              = "1970-01-01T00:00:00.0";
+export const HTTP_CALL_SECONDS_WAIT_ALLOWED: number     = 180;
+export const MAX_FILE_NAME_LENGTH: number               = 30;
+export const QUERY_LOG_MAX_LEN: number                  = 1024;
+export const ITEM_PER_PAGE: number                      = 256;
+export const CODE_REGEX: RegExp                         = /[a-fA-F0-9]{32,64}/;
+export const NOTIFIC_DEFAULT_FILE_NAME: string          = 'notific.txt';
+
+export const DEFAULT_LANGUAGE_CODE: string              = 'it-IT';
+
+

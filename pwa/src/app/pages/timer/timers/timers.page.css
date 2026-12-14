@@ -1,0 +1,335 @@
+/* desktop */
+@media
+only screen
+and (min-width: 1024px) {
+
+
+    .timer-block-container {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        margin: 0rem auto;
+    }
+
+    .timer-block.mobile {
+        display: none;
+    }
+    .timer-block.non-mobile {
+        display: flex;
+    }
+
+    .timer-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        background: var(--color-background-3);
+        border-radius: 12px;
+        width: 9rem;
+        height: 14rem;
+        padding: 0.5rem 1rem;
+        margin: 0.5rem;
+        font-size: var(--main-font-size);
+        color: var(--color-text-2);
+    }
+
+    .timer-card > DIV {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        flex: 0;
+        max-width: 100%;
+    }
+
+    .timer-card > DIV > SVG,
+    .timer-card > DIV > svg
+    {
+        height: 100%;
+        padding: 0.2rem;
+    }
+
+    .timer-name {
+        font-weight: bold;
+    }
+
+
+    .running {
+        background: var(--color-background-2);
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 100rem;
+        margin-left: 0rem;
+        margin-right: 0.5rem;
+        position: static !important;
+    }
+}
+
+
+
+/* tablet */
+@media
+only screen
+and (min-width: 640px)
+and (max-width: 1023.98px)
+{
+
+    .timer-block-container {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        margin: 0rem auto;
+    }
+
+    .timer-block.mobile {
+        display: none;
+    }
+    .timer-block.non-mobile {
+        display: flex;
+    }
+
+    .timer-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        background: var(--color-background-3);
+        border-radius: 12px;
+        width: 9rem;
+        height: 14rem;
+        padding: 0.5rem 1rem;
+        margin: 0.5rem;
+        font-size: var(--main-font-size);
+        color: var(--color-text-2);
+    }
+
+    .timer-card > DIV {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        flex: 0;
+        max-width: 100%;
+    }
+
+    .timer-card > DIV > SVG,
+    .timer-card > DIV > svg
+    {
+        height: 100%;
+        padding: 0.2rem;
+    }
+
+    .timer-name {
+        display: block !important;
+        max-width: 90%;
+        min-width: 6rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-weight: bold;
+        text-align: center;
+        margin-top: 0.5rem;
+        margin-bottom: 0.5rem;
+
+    }
+
+
+
+    .running {
+        background: var(--color-background-2);
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 100rem;
+        margin-left: 0rem;
+        margin-right: 0.5rem;
+        position: static !important;
+    }
+
+}
+
+
+.timer-block.non-mobile {
+    display: none;
+}
+
+
+.timer-block {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+    align-items: center;
+    background: var(--color-background-3);
+    border-radius: 6px;
+    margin: 0.5rem auto;
+    min-width: 90cqw;
+    width: 100%;
+    max-width: 95cqw;
+    padding: 0.5rem 1rem;
+    height: 4rem;
+
+    font-size: var(--main-font-size);
+    color: var(--color-text-2);
+}
+
+.timer-block-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+
+    align-items: flex-start;;
+    /*margin: 0.5rem auto;*/
+    /*min-width: 90vw;*/
+    /*width: 100%;*/
+    /*max-width: 95vw;*/
+    /*padding: 0.6rem;*/
+    height: 100%;
+
+    font-size: var(--main-font-size);
+    color: var(--color-text-2);
+}
+
+.timer-block-section.first {
+    flex: 1;
+    /* senza min-width: 0 un flex item non si restringe sotto la larghezza del testo */
+    min-width: 0;
+}
+
+.timer-block-section.action {
+    display: flex;
+    justify-content: space-around;
+    flex-direction: row;
+    position: relative;
+    left: 10px;
+    align-items: center;
+    width: 4rem;
+}
+
+.timer-block-section.action > * {
+
+}
+
+::ng-deep.switch-component-container {
+    margin-right: 0rem !important;
+}
+
+.timer-block-section > * {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+
+    align-items: center;
+    /*margin: 0.5rem auto;*/
+    /*min-width: 90vw;*/
+    /*width: 100%;*/
+    /*max-width: 95vw;*/
+    /*padding: 0.6rem;*/
+
+
+    font-size: var(--main-font-size);
+    color: var(--color-text-2);
+}
+
+
+.timer-block-section > SVG,
+.timer-block-section > svg
+{
+    width: auto;
+    height: 100%;
+    object-fit: contain;
+    aspect-ratio: 1 / 1;
+    flex: 1;
+    transform: rotate(-90deg);
+}
+
+.sub-row,
+.sub-row > *,
+.week-days,
+.week-days,
+.has-holidays,
+.has-holidays.active
+{
+    font-size: var(--tiny-font-size);
+    color: var(--color-text-1);
+    font-family: var(--page-font);
+}
+
+.sub-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between !important;
+    width: 100%;
+    min-width: 100%;
+}
+
+
+.week-days-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.week-days {
+    color: var(--color-text-0);
+    opacity: 0.3;
+}
+
+.week-days.active {
+    color: var(--color-text-0);
+    opacity: 1;
+}
+
+.has-holidays {
+    opacity: 0.3;
+}
+
+.has-holidays.active {
+    opacity: 1;
+}
+
+.timer-name {
+    /* block e non flex: text-overflow non si applica al testo di un contenitore flex */
+    display: block !important;
+    max-width: 90%;
+    min-width: 6rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#top-bar {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    /*align-items: center;*/
+    align-items: first baseline;
+    width: 100%;
+    min-width: 100%;
+    margin-bottom: 1rem;
+    padding: 0rem 1rem;
+}
+
+
+#delete-button {
+    align-items: inherit;
+    justify-content: flex-end;
+    display: flex;
+    flex: 1;
+}
+
+.running {
+    background: var(--color-background-2);
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 100rem;
+    margin-left: 0rem;
+    position: relative;
+    top: -1.2rem;
+    left: 0.5rem;
+    aspect-ratio: 1;
+}
+
+.running.active {
+    background: var(--color-evident-2);
+}

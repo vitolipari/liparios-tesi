@@ -1,0 +1,407 @@
+
+:host {
+    padding: 0rem;
+    margin: 0.2rem;
+    width: 100%;
+    max-width: calc(100% - 0.2rem);
+    display: block;
+}
+
+
+:host > DIV {
+    display:flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    /*width: 5rem;*/
+    width: 100%;
+}
+
+
+:host > DIV > SVG, svg {
+    height: 1.5rem;
+    /*height: 100%;*/
+    opacity: 0.5;
+    aspect-ratio: 1;
+    object-fit: cover;
+    margin-right: 0.5rem
+}
+
+:host > DIV > SPAN, B {
+    display: flex;
+    ali-self: center;
+}
+
+
+.tab-locked-image {
+    width: 18px;
+    height: 18px;
+    position: relative;
+    top: 4px;
+    margin-left: 0.3rem;
+}
+
+
+
+
+.devices-error {
+    color: var(--color-error, #c62828);
+}
+
+.device-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+
+    align-items: center;
+    background: var(--color-background-3);
+    border-radius: 6px;
+    margin: 0rem auto;
+    /*min-width: 90vw;*/
+    width: 100%;
+    max-width: 95cqw;
+    padding: 0.6rem;
+    height: 4rem;
+
+    font-size: var(--main-font-size);
+    color: var(--color-text-2);
+}
+
+.device-row-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    flex: 1;
+}
+
+.device-row-info > DIV {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    max-width: 90%;
+}
+
+.device-row-emoj {
+    font-size: 2.2rem;
+    margin-right: 1.2rem;
+}
+
+.device-row-svg {}
+
+.device-row-img {}
+
+.device-row-data {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.device-row-data > DIV {
+    font-size: var(--tiny-font-size);
+}
+
+.device-mac {
+    font-size: var(--micro-font-size) !important;
+}
+
+.device-row-ip {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    /*width: 100%;*/
+    align-items: flex-start;
+}
+
+.device-row-ip,
+.device-row-ip > DIV
+{
+    font-size: inherit;
+    /*flex: 1;*/
+}
+
+.device-row-status {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+}
+
+.device-row-status > DIV {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    font-size: var(--tiny-font-size);
+}
+
+
+.wifi-signal-line-container {
+    background: var(--color-background-2);
+    height: 2px;
+    border-radius: 4px;
+}
+
+.wifi-signal-line {
+    background: var(--color-text-0);
+    height: 2px;
+    border-radius: 4px;
+    opacity: 0.5;
+}
+
+.inside-device-list-status {
+
+}
+
+
+
+.to-right {
+    display: flex;
+    align-items: flex-end;
+    flex-direction: column;
+}
+
+
+
+/* gruppi: la riga riusa .device-row, la pressione prolungata sta sulle info */
+.group-row {
+    cursor: pointer;
+}
+
+#delete-button {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0.5rem 0;
+}
+
+
+.ht-status {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: flex-end;
+}
+
+.ht-status > DIV {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    min-width: 5rem;
+}
+
+
+.ht-status > DIV > SVG,
+.ht-status > DIV > svg
+{
+    margin-right: 0rem;
+}
+
+.pv-status {
+    /*display: flex;*/
+    /*flex-direction: column;*/
+    /*justify-content: flex-start;*/
+    /*align-items: flex-end;*/
+
+    display: grid;
+    grid-template-columns: 5rem 6.5rem;
+    column-gap: 0rem;
+    row-gap: 0rem;
+}
+
+.pv-status > DIV {
+
+    display: contents;
+
+    /*display: flex;*/
+    /*flex-direction: row;*/
+    /*justify-content: flex-start;*/
+    /*align-items: flex-end;*/
+    margin-bottom: 0.1rem;
+}
+
+.pv-status > DIV > DIV {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    font-size: var(--tiny-font-size);
+    min-width: 7.5rem;
+}
+
+.pv-status > DIV > DIV > SVG,
+.pv-status > DIV > DIV > svg
+{
+    height: 1.25rem;
+}
+
+/* ingressi digitali: led grigio tratteggiato senza stato, grigio pieno se spento, verde se acceso */
+.binary-status {
+    display: grid;
+    grid-template-columns: repeat(4, 1.6rem);
+    column-gap: 0.3rem;
+    align-items: center;
+}
+
+.binary-input {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: var(--tiny-font-size);
+    color: var(--medium-gray);
+}
+
+.binary-input-led {
+    width: 0.7rem;
+    height: 0.7rem;
+    margin-bottom: 0.15rem;
+    border-radius: 50%;
+    border: 1px dashed var(--medium-gray);
+}
+
+.binary-input-off .binary-input-led {
+    border-style: solid;
+    background-color: var(--medium-gray);
+}
+
+.binary-input-on {
+    color: var(--color-outer-glow);
+}
+
+.binary-input-on .binary-input-led {
+    border: 1px solid var(--color-outer-glow);
+    background-color: var(--color-outer-glow);
+    box-shadow: var(--color-outer-glow) 0px 0px 8px;
+}
+
+
+.icon-text-in-riga {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    width: 100%;
+    height: calc( var(--micro-font-size) + 6px);
+    max-width: 5.5rem;
+    font-size: var(--tiny-font-size);
+    /*height: 1rem;*/
+    margin-bottom: 0.2rem;
+}
+
+.two-input-state {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    /*width: 100%;*/
+}
+
+.air-conditioner-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.air-conditioner-container > DIV {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height: 1rem;
+}
+
+.air-conditioner-container > DIV > SVG,
+.air-conditioner-container > DIV > svg {
+    height: 1rem;
+}
+
+.fan_04-strong {
+    animation: spin 0.5s linear infinite;
+}
+
+.fan_04-high {
+    animation: spin 0.75s linear infinite;
+}
+
+.fan_04-mid_high {
+    animation: spin 1s linear infinite;
+}
+
+.fan_04-mid {
+    animation: spin 1.25s linear infinite;
+}
+
+.fan_04-mid_low {
+    animation: spin 1.5s linear infinite;
+}
+
+.fan_04-low {
+    animation: spin 1.75s linear infinite;
+}
+
+.fan_04-mute {
+    animation: spin 2s linear infinite;
+}
+
+.fan_04-auto {
+    animation: spin 1s linear infinite;
+}
+
+.flow_orizontal-0
+{
+
+}
+
+.flow_orizontal-1,
+.flow_orizontal-2,
+.flow_orizontal-3,
+.flow_orizontal-4,
+.flow_orizontal-5,
+.flow_orizontal-6,
+.flow_orizontal-7
+{
+
+    --alpha: -30deg;
+    --beta: 30deg;
+    --duration: 0.7s;
+
+    transform-origin: 0% 50%;   /* perno: centro del lato superiore, come un'aletta */
+    animation: oscillate var(--duration) ease-in-out infinite alternate;
+
+}
+
+
+
+.flow_vertical-0
+{
+
+}
+
+.flow_vertical-1,
+.flow_verticall-2,
+.flow_vertical-3
+{
+    --alpha: -30deg;
+    --beta: 30deg;
+    --duration: 0.7s;
+
+    transform-origin: 50% 0%;   /* perno: centro del lato superiore, come un'aletta */
+    animation: oscillate var(--duration) ease-in-out infinite alternate;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+@keyframes oscillate {
+    from {
+        transform: rotate(var(--alpha));
+    }
+    to {
+        transform: rotate(var(--beta));
+    }
+}
+

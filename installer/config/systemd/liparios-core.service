@@ -1,0 +1,30 @@
+[Unit]
+Description=LipariOS Core (Node.js)
+Wants=network-online.target
+After=network-online.target
+RequiresMountsFor=__LOG_PATH__
+
+[Service]
+Type=simple
+User=house
+Group=house
+WorkingDirectory=__LIPARIOS_HOME__/core
+
+EnvironmentFile=__ENV_PATH__
+Environment=LIPARIOS_ENV_FILE=__ENV_PATH__
+
+ExecStart=__NODE_BINARY__ __LIPARIOS_HOME__/core/dist/index.js
+
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+KillSignal=SIGTERM
+
+NoNewPrivileges=true
+PrivateTmp=true
+
+StandardOutput=append:__LOG_PATH__/core/house.log
+StandardError=append:__LOG_PATH__/core/house.log
+
+[Install]
+WantedBy=multi-user.target
